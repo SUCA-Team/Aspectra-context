@@ -1,13 +1,13 @@
 # ĐACN — Đầu vào cho codebase (14/11/2026)
 
-> Đọc file này khi bắt đầu dựng codebase. Bối cảnh chung ở `DACN_01`; thiết kế chi tiết nằm trong báo cáo `claude/DACN_04_BAO_CAO_v4.8.md` (nội dung **v4.10.9**, khớp file `Bao_cao_DACN_GD1_v4.10.9.docx`). Báo cáo là đặc tả: code phải khớp báo cáo; nếu code cần khác thì sửa báo cáo cùng lúc và ghi quyết định vào `DACN_03`.
+> Đọc file này khi bắt đầu dựng codebase. Bối cảnh chung ở `DACN_01`; thiết kế chi tiết nằm trong báo cáo (toàn văn **v4.10.17** ở `DACN_04_BAO_CAO.md`; file hiện hành `Bao_cao_DACN_GD1_v4.10.17.docx`). Báo cáo là đặc tả: code phải khớp báo cáo; nếu code cần khác thì sửa báo cáo cùng lúc và ghi quyết định vào `DACN_03`. Từ v4.10.16 các bảng không còn cột giai đoạn: chức năng, use case, màn hình thuộc GĐ2 xem danh sách ở mục 1 dưới đây và mục 8.2 của báo cáo.
 
 ## 1. Phạm vi cần code (Giai đoạn 1)
 
 - **19/27 chức năng** (Bảng 4.6 trong DACN_04, cột GĐ). GĐ2, chưa code: C5, C7, A3, B3, B4, B5, S3, S4 (so sánh, lưu tiêu chí ưu tiên, phân loại đối tượng phản hồi, cảnh báo, kết xuất, rà soát/sàng lọc, yêu cầu hỗ trợ...).
 - **22 use case GĐ1**: 14 đặc tả ở mục 5.1.3, 8 ở Phụ lục B (UC12, UC15, UC16, UC19–UC23). Danh mục ở Bảng 5.20.
 - **20 màn hình GĐ1** trên 23 (Bảng 5.57, cột GĐ; MH-14, MH-19, MH-20 là GĐ2). Ngôn ngữ thiết kế: Bảng D.1 + 9 nguyên tắc ở mục 5.3.8.
-- **63 test case** (Bảng 5.58–5.62, mục 5.3.9; TC-62, TC-63 thêm 30/11) — dùng làm danh sách kiểm thử chấp nhận.
+- **66 test case** (Bảng 5.58–5.62, mục 5.3.9; TC-62, TC-63 thêm 30/11; TC-64–66 thêm 02/12) — dùng làm danh sách kiểm thử chấp nhận.
 
 ## 2. Bản đồ đọc DACN_04
 
@@ -36,7 +36,7 @@
 - **Nhật ký thao tác** chỉ thêm dòng (trigger trong schema). Mọi thao tác quản trị ghi `audit_logs`.
 - **Thuật ngữ:** giữ "batch"; viết "Frontend/Backend".
 
-## 4. schema.sql (sinh từ `schema_spec.py` ở DACN_05; 25 bảng, 17 kiểu liệt kê; 33/33 thao tác vi phạm bị chặn trên PostgreSQL 16)
+## 4. schema.sql (sinh từ `schema_spec.py` ở DACN_05; 25 bảng, 17 kiểu liệt kê; 38/38 thao tác vi phạm bị chặn trên PostgreSQL 16, 02/12/2026)
 
 Bảng GĐ2 (tạo sẵn nhưng chưa dùng): `support_tickets`, `label_reviews`, `user_preference_aspects`; cột GĐ2: `reviews.moderation_status`, `reviews.feedback_target`. Khi dựng codebase nên chuyển sang migration (vd. Alembic) với bản đầu là đúng schema này; nếu đổi lược đồ thì sửa `schema_spec.py` trước rồi sinh lại.
 
@@ -48,7 +48,7 @@ CREATE TYPE product_status AS ENUM ('active', 'discontinued');
 CREATE TYPE review_source AS ENUM ('visfd', 'user');
 CREATE TYPE order_status AS ENUM ('pending_payment', 'pending_confirmation', 'confirmed', 'shipping', 'delivered', 'cancelled');
 CREATE TYPE payment_method AS ENUM ('cod', 'mock_online');
-CREATE TYPE payment_status AS ENUM ('pending', 'succeeded', 'failed', 'refund_pending');
+CREATE TYPE payment_status AS ENUM ('pending', 'succeeded', 'failed', 'refund_pending', 'refunded');
 CREATE TYPE polarity AS ENUM ('positive', 'negative', 'neutral');
 CREATE TYPE model_status AS ENUM ('candidate', 'active', 'retired');
 CREATE TYPE run_status AS ENUM ('running', 'pending_publish', 'published', 'superseded', 'rejected', 'failed');
@@ -86,9 +86,12 @@ CREATE TABLE aspects (
 CREATE TABLE products (
   id bigint GENERATED ALWAYS AS IDENTITY,
   brand_id int NOT NULL REFERENCES brands (id),
+  sku varchar(40) NOT NULL UNIQUE,
   name varchar(160) NOT NULL,
   price numeric(12,0) NOT NULL,
+  description text,
   image_url text,
+  images jsonb DEFAULT '[]' NOT NULL,
   specs jsonb DEFAULT '{}' NOT NULL,
   data_group char(1) NOT NULL,
   stock int DEFAULT 0 NOT NULL,
@@ -97,7 +100,8 @@ CREATE TABLE products (
   PRIMARY KEY (id),
   CHECK (price > 0),
   CHECK (stock >= 0),
-  CHECK (data_group IN ('A', 'B'))
+  CHECK (data_group IN ('A', 'B')),
+  CHECK (jsonb_typeof(images) = 'array')
 );
 CREATE INDEX products_ix0 ON products (brand_id, price);
 CREATE INDEX products_ix1 ON products USING gin (specs);
@@ -256,11 +260,15 @@ CREATE TABLE payments (
   mock_ref varchar(40) UNIQUE,
   created_at timestamptz DEFAULT now() NOT NULL,
   completed_at timestamptz,
+  refunded_at timestamptz,
+  refunded_by bigint REFERENCES users (id),
+  refund_note text,
   PRIMARY KEY (id),
   CHECK (amount > 0),
-  CHECK (status = 'pending' OR completed_at IS NOT NULL)
+  CHECK (status = 'pending' OR completed_at IS NOT NULL),
+  CHECK ((status = 'refunded') = (refunded_at IS NOT NULL AND refunded_by IS NOT NULL))
 );
-CREATE UNIQUE INDEX payments_uq0 ON payments (order_id) WHERE status IN ('succeeded', 'refund_pending');
+CREATE UNIQUE INDEX payments_uq0 ON payments (order_id) WHERE status IN ('succeeded', 'refund_pending', 'refunded');
 CREATE TABLE order_status_history (
   id bigint GENERATED ALWAYS AS IDENTITY,
   order_id bigint NOT NULL REFERENCES orders (id),
@@ -283,16 +291,20 @@ CREATE TABLE model_versions (
   others_threshold real NOT NULL,
   f1_aspect real,
   f1_sentiment real,
+  metrics jsonb DEFAULT '{}' NOT NULL,
   status model_status DEFAULT 'candidate' NOT NULL,
+  created_at timestamptz DEFAULT now() NOT NULL,
   approved_by bigint REFERENCES users (id),
   approved_at timestamptz,
   PRIMARY KEY (id),
   CHECK (temperature > 0),
   CHECK (tau BETWEEN 0 AND 1),
   CHECK (others_threshold BETWEEN 0 AND 1),
-  CHECK (status = 'candidate' OR approved_at IS NOT NULL)
+  CHECK (status = 'candidate' OR approved_at IS NOT NULL),
+  CHECK (jsonb_typeof(metrics) = 'object')
 );
 CREATE UNIQUE INDEX model_versions_uq0 ON model_versions (status) WHERE status = 'active';
+CREATE UNIQUE INDEX model_versions_uq1 ON model_versions (status) WHERE status = 'candidate';
 CREATE TABLE analysis_runs (
   id bigint GENERATED ALWAYS AS IDENTITY,
   model_version_id int NOT NULL REFERENCES model_versions (id),
@@ -463,6 +475,27 @@ Số bảng trong chương 5 **đổi**: API mua sắm 5.51 → **5.56**, màn h
 - Báo cáo: DR-07, DR-09; 5.2.6 (IQR riêng từng nhóm); 5.3.1 + Hình 5.8 (tác vụ nền, 1 worker, khóa advisory, phục hồi khi khởi động, nhóm 16); 5.3.3 + Hình 5.12 (đánh giá mới, kết quả hiệu lực, RUN_IN_PROGRESS, PUBLISH_PENDING); 5.3.5 (23 thực thể, 25 bảng, Bảng 5.45, 5.46, 33/33, hai ý thiết kế mới, Hình 5.19–5.22); 5.3.6 (điểm chê với P_global_neg, nội suy tuyến tính, IQR riêng nhóm); Bảng 5.55 (cỡ mẫu mean_length 200, latency 100; nền oov 1,74%, từ vựng 9.145, độ dài 36,7; quy ước threshold hai phía); Bảng 5.56 (Server-Timing); Phụ lục C (schedule, GET /admin/runs/{id}, mã lỗi mới, password khi tạo tài khoản); UC19 (mật khẩu ban đầu), UC21 (1a, 1b, 2a), UC23 (ngưỡng đảo cực 3%, định nghĩa đảo cực); MH-21, MH-23; **TC-62** (bỏ qua lượt theo lịch khi còn pending_publish + 409 PUBLISH_PENDING), **TC-63** (interval_days = 0 → 422, không ghi audit_logs).
 - Codebase cần thêm test cho TC-62, TC-63 nếu chưa có.
 
+## 5h. Đã đưa vào báo cáo v4.10.10 (01/12/2026)
+
+- Mục 7 của `THAY_DOI_CAN_DUA_VAO_BAO_CAO.md` (API danh mục và gợi ý): xem DACN_03 mục 31.
+
 ## 6. Cách làm việc với Duy
 
 Liệt kê kế hoạch và chờ xác nhận trước khi làm; giải thích dễ hiểu cho người mới; trả lời khách quan; máy dùng **Arch Linux** (lệnh cài đặt theo pacman/AUR khi cần).
+
+
+## 5i. Cập nhật 02/12/2026 (v4.10.12)
+Migration 0004: `payment_status` thêm `refunded`; `products.sku` NOT NULL UNIQUE (điền cho 30 máy trước), `description`, `images jsonb` CHECK mảng; `payments.refunded_at/refunded_by/refund_note` + CHECK + chỉ mục một phần gồm `refunded`; `model_versions.created_at`, `metrics jsonb` CHECK object, `UNIQUE (status) WHERE status='candidate'`. Endpoint mới: `PATCH /admin/orders/{id}/payment`, `GET /reviews/{id}/order`, `GET /admin/audit-logs`, `POST /admin/models/{id}/restore`; `POST /orders` nhận `items`. Không làm `/contact`, hàng đợi 3 trạng thái, `/compare`. Chi tiết `Ghi_chu_Backend_02-12.md`, DACN_03 mục 33.
+
+## 5j. Cập nhật 09/12/2026 (v4.10.13)
+Không đổi lược đồ CSDL và API, trừ: `POST /orders` với `items` dùng cho cả Mua ngay và **Đặt lại đơn hàng** (MH-09, UC25 1b). UC05 có đặc tả (Bảng B.15, GĐ2), `/compare` vẫn GĐ2. MH-24 So sánh, MH-25 Đã lưu, MH-26 Liên hệ (chỉ thông tin, không form), MH-27 Điều khoản. DACN_03 mục 34.
+
+## 5k. Cập nhật 09/12/2026 chiều (v4.10.14) và việc Backend còn lại
+- Duy chốt: **Phụ lục D chỉ 3 ảnh** (D.1 MH-02, D.2 MH-03, D.3 MH-15), bỏ 20 khung còn lại; **không làm form Liên hệ** (giữ quyết định 02/12); bìa và các phần không phải nội dung nhóm tự lo, Claude không sửa.
+- Việc Backend còn lại cho báo cáo tổng hợp ở `Viec_Backend_09-12.md`: đồng bộ lược đồ v4.10.12 (38/38); hoàn tất endpoint GĐ1; chạy 66 TC (đơn vị + tích hợp, TC-33 gửi đồng thời thật) → mục 6.2; kiểm thử tải NF-02 (P95 < 1.000 ms ở 100 người dùng; mức 10/50/100/200; `/analyze` tách riêng) và NF-07 (50 người đặt 10 chiếc cuối) → mục 7.2; bằng chứng NF-03/04/05 → mục 7.4; viết hiện thực Backend → mục 6.1. Kết quả gửi lại dạng markdown theo mẫu trong file.
+
+## 5l. Cập nhật 14/12/2026 (v4.10.15 - v4.10.17)
+- Không đổi lược đồ CSDL, API, use case hay test case.
+- Mã thí nghiệm 7.3.2, 7.3.4: commit `docs/research/thi_nghiem/` (từ `thi_nghiem_7.3.2_7.3.4.zip`) vào Aspectra-core; README Nhóm A đổi "Hình 7.1" thành "Hình 7.2". Phụ lục G (Bảng G.1) cần mã commit của bản nộp.
+- Bảng 4.6, 5.20, 5.57 không còn cột GĐ; danh sách GĐ2 vẫn như mục 1.
+- Việc còn mở của cả nhóm: `DACN_08_VIEC_CON_LAI.md`.

@@ -129,3 +129,33 @@ Codebase đã làm 10 endpoint của Bảng 5.56 cho UC24–UC27; test bám **TC
 | Kiểm tra dữ liệu nhận hàng | Số điện thoại `0` hoặc `+84` rồi 9–10 chữ số (bỏ khoảng trắng, dấu chấm, gạch); địa chỉ 5–500 ký tự; số lượng mỗi dòng 1–99 | UC25 3a: có thể nêu |
 | Quyền | Giỏ hàng, đặt hàng, thanh toán, đơn của tôi: chỉ vai trò người mua; nhân viên gọi nhận 403 | Không cần sửa |
 | Phí giao hàng | Hằng số cấu hình `SHIPPING_FEE` = 30.000 đ (giá trị tạm; mục 11 của danh sách chờ quyết định) | Duy chốt con số |
+
+## 9. Sửa API theo yêu cầu của Frontend — bổ sung 02/12/2026
+
+Phần lớn đã có trong báo cáo v4.10.12 (TC-64, TC-66 có test). Các điểm báo cáo chưa nêu, codebase đang làm như sau:
+
+| Điểm | Codebase | Chỗ cần sửa trong báo cáo |
+|---|---|---|
+| Mã `sku` của 30 máy | Dùng mã danh mục có sẵn: `A01`–`A08`, `B01`–`B22` (Duy đồng ý 02/12). `load-catalog` nhận ra sản phẩm theo `sku`, không theo tên, nên đổi tên máy rồi nạp lại không sinh máy trùng | Mục 5.2.6: có thể nêu |
+| Mua ngay (`items` của `POST /orders`) | 1–50 dòng, mỗi sản phẩm một dòng. Danh sách rỗng, sản phẩm lặp, mã không tồn tại hoặc trường lạ trong thân yêu cầu: 422. Không đủ hàng: 409 `OUT_OF_STOCK` | Bảng 5.56: có thể nêu |
+| Khía cạnh nổi bật trên thẻ | `top_praise`: tỉ lệ khen thô cao nhất; `top_complaint`: tỉ lệ chê thô cao nhất. Bằng nhau thì lấy khía cạnh nhiều lượt nhắc hơn. Chưa có lượt công bố thì `is_new = true`, hai trường kia là `null` | Bảng 5.56 dòng `/products` |
+| Câu giải thích gợi ý | Khía cạnh dưới 8 lượt nhắc: "Chưa đủ dữ liệu ở lưu trữ (3 lượt nhắc)." (thay câu ở mục 7). "Được xếp cao vì" chỉ ghi cho sản phẩm đủ dữ liệu ở tối đa 3 vị trí đầu và không quá nửa danh sách trả về | UC04 bước 6 |
+| Làm tròn phần trăm | Nửa làm tròn lên (12,5% → 13%), giống `Math.round` của Frontend, để câu giải thích khớp bảng thống kê | Không cần sửa |
+| Phân biệt lượt theo lịch (`scheduled` của `/admin/runs`) | Không thêm cột. Lượt theo lịch ghi `audit_logs`: `run.start`, người thực hiện trống, `detail.scheduled = true`; `scheduled` đọc từ dòng này. Lượt theo lịch tạo trước 02/12 không có dòng đó nên hiện `false` | UC19 hoặc DR-09: lượt theo lịch cũng ghi nhật ký, người thực hiện là hệ thống |
+| Người thực hiện trong lịch sử đơn của người mua | "Bạn" hoặc "Cửa hàng", không lộ tên nhân viên; việc hệ thống tự làm cũng ghi "Cửa hàng" | UC27: có thể nêu |
+| Địa chỉ khách để giới hạn `/analyze` | Backend chỉ tin `X-Forwarded-For` khi yêu cầu đến từ mạng nội bộ của Docker Compose (`DOCKER_SUBNET`, mặc định `172.30.61.0/24`), nên khách không giả địa chỉ được | Mục 5.3.1: có thể thêm một câu |
+
+## 10. Xử lý đơn và hoàn tiền (UC28) — bổ sung 02/12/2026
+
+Codebase đã làm 4 endpoint `/admin/orders` của Bảng 5.56; test bám TC-41 → TC-43, TC-65 và luồng 4b (hai nhân viên cùng cập nhật, kết nối thật). Các điểm báo cáo chưa nêu:
+
+| Điểm | Codebase | Chỗ cần sửa trong báo cáo |
+|---|---|---|
+| Thời gian chờ (`sort = waiting_longest`) | Tính từ lúc đặt đơn (`created_at`), không từ lần đổi trạng thái gần nhất. Là cách sắp mặc định | UC28 bước 1: có thể nêu |
+| `sort` và `sort_by` cùng có mặt | `sort_by` được ưu tiên. Cột trạng thái xếp theo tiến trình đơn, không theo chữ cái | Bảng 5.56: có thể nêu |
+| `counts` | Tính trên toàn cửa hàng, không đổi theo bộ lọc `status`, `q` | Bảng 5.56: có thể nêu |
+| `customer_name` | Tên người nhận trên đơn, không phải tên tài khoản | Không cần sửa |
+| Ghi chú khi hoàn tiền | Không bắt buộc. Báo cáo chỉ ghi bắt buộc với lý do hủy | UC28 3b: nói rõ |
+| Đơn chờ thanh toán | Không có trong danh sách; nhân viên mở bằng id thì xem được nhưng không đổi được trạng thái (409) | UC28 quy tắc nghiệp vụ: có thể nêu |
+| Thanh toán COD khi nhân viên hủy đơn | `pending` → `failed`, giống khi người mua hủy | Không cần sửa |
+| Nhật ký | Đổi trạng thái ghi `order_status_history`, hoàn tiền ghi `payments.refunded_by`; không ghi thêm `audit_logs` (danh sách thao tác ở UC19 không có xử lý đơn) | Không cần sửa |

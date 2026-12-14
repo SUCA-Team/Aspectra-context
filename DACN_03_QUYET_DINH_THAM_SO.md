@@ -409,3 +409,60 @@ Nguồn: `docs/context/THAY_DOI_CAN_DUA_VAO_BAO_CAO.md` do Claude Code ở codeb
 - **UC19:** quản trị viên đặt mật khẩu ban đầu (không có dịch vụ email). Không thêm cờ bắt đổi mật khẩu lần đầu ở GĐ1.
 - **Test:** TC-62, TC-63 → 63 test case.
 - **Báo cáo v4.10.9 (174 trang):** sửa DR-07, DR-09, 5.2.6, 5.3.1 + Hình 5.8 (TK02), 5.3.3 + Hình 5.12 (SD03; cũng sửa ghi chú ModelMonitor cũ còn "F1 trên phản hồi người viết"), 5.3.5 (23 thực thể, 25 bảng, Bảng 5.45, 5.46, 33/33, hai ý thiết kế, Hình 5.19–5.22), 5.3.6, Bảng 5.55, 5.56, Phụ lục C, UC19, UC21, UC23, MH-21, MH-23, Bảng 5.62, kết luận Chương 5. Kiểm 33/33 trên PostgreSQL 16 bằng `schema_spec.py` trong Project (DACN_05).
+
+---
+
+## 31. API danh mục và gợi ý (01/12/2026, báo cáo v4.10.10)
+
+Từ mục 7 của `THAY_DOI_CAN_DUA_VAO_BAO_CAO.md` (codebase làm xong 6 endpoint UC01–UC04, test TC-01 → TC-16).
+- **Khám phá:** mỗi vị trí thứ 5 (5, 10, 15…) dành cho sản phẩm có ít nhất một khía cạnh đã chọn dưới 8 lượt nhắc, xếp theo điểm tổng hợp; hết loại nào lấp bằng loại kia. `RECOMMEND_EXPLORE_EVERY` = 5 (20%). Báo cáo ghi rõ là giá trị khởi điểm, chưa có số đo làm căn cứ.
+- **Câu giải thích:** tỉ lệ **thô** n_pos/n_total + số lượt nhắc (khớp biểu đồ UC02, TC-14); điểm làm mịn chỉ dùng xếp hạng.
+- **Sản phẩm ngừng kinh doanh:** không có trong `GET /products`, `/recommendations`; trang chi tiết vẫn mở.
+- **UC03:** nhãn từ lượt đã công bố, chỉ nhãn ≥ τ. Lọc theo cực mà không có khía cạnh, hoặc mã khía cạnh lạ: 422.
+- `GET /aspects` đã có sẵn trong Bảng 5.56 (chỉ thêm "thứ tự hiển thị").
+- Báo cáo sửa: UC01 bước 2, UC03 bước 2, UC04 bước 5, 6, 5.3.6 "Cân bằng khám phá và khai thác", Bảng 5.56, Hình 5.10 (SD01).
+
+---
+
+## 32. Ghi chú buổi báo cáo với cô (01/12/2026, báo cáo v4.10.11)
+
+Cô góp ý 5 ý: (1) data augmentation, (2) đối sánh giải pháp cho mất cân bằng (vd weighted loss), (3) thêm accuracy, precision, recall bên cạnh F1, (4) trình bày cách phát triển kiểu Agile, (5) Lighthouse.
+- **Duy chốt:** bỏ Agile (không viết điều nhóm không làm thật). Lighthouse **chỉ là phép đánh giá ở 7.1, không thành NF-08** (giữ nguyên lập luận 5.2.1 "không có NFR thời gian tải").
+- **2.2.4:** thêm lấy mẫu lại và tăng cường dữ liệu ([72] EDA Wei & Zou 2019, [73] dịch ngược Sennrich 2016); rủi ro lệch nhãn khi xóa/thay từ khía cạnh; chỉ áp dụng Train.
+- **TN-8** (Bảng 5.51): GP-2, 6 cách (không xử lý; trọng số nguyên bản/chặn trần/căn bậc hai; focal; lấy mẫu lại hoặc tăng cường) trên Dev, hạt giống 42. TN-2 bỏ "ba dạng trọng số lớp" (chuyển sang TN-8). Bảng 5.50 ghi "các cách khác so sánh ở TN-8"; 6.1 [CẦN BỔ SUNG] thêm kết quả TN-8.
+- **Bảng 5.52:** thêm precision và recall (macro 10 khía cạnh / 30 cặp) và accuracy theo khía cạnh + tỉ lệ bình luận đúng hoàn toàn; ghi rõ accuracy chỉ tham khảo (98,8% bình luận không nhắc Lưu trữ). 7.3.1 có [CẦN BỔ SUNG] cho số liệu, Duy (Claude) tự tính từ file dự đoán.
+- **7.1:** đoạn "Đo bằng Lighthouse" ([70] trọng số Performance: FCP 10, SI 10, LCP 25, TBT 30, CLS 25; ≥ 90 là tốt; [71] Core Web Vitals LCP ≤ 2,5 s, CLS ≤ 0,1); trang MH-01, 02, 03, 04, 06; điện thoại + máy tính; 3 lần lấy trung vị; bỏ SEO.
+- Tài liệu tham khảo [70]–[73]. Báo cáo 176 trang.
+- File yêu cầu: `Yeu_cau_bo_sung_01-12.md` (Khoa: K1 TN-8, K2 file dự đoán; Huy: H1 Lighthouse + kích thước gói).
+
+
+## 33. Đồng bộ Frontend → báo cáo (02/12/2026, báo cáo v4.10.12)
+
+Nguồn: `GUI_BACKEND-2-11.md` (Huy, đối chiếu v4.10.9). Claude rà với repo `Aspectra-ui` a023a82 và `Aspectra-core` 29676c8; Duy chốt.
+
+- **Q7 theme Sao vàng:** chấp nhận. 5.3.8 "Ngôn ngữ thiết kế" và Bảng D.1 viết lại theo `src/styles/index.css` (xanh lam #2B569B, vàng sao #FFDB78 chỉ làm nền, chữ #1B3565, giá #D92D20, khu quản trị #264B88 vạch vàng, Be Vietnam Pro 14 px / tiêu đề 20–26 px, bo 8/12 px, nút 40 px, chạm 44 px, khung 1.200 px, lưới 5 cột).
+- **Q8:** So sánh (MH-27), Sản phẩm đã lưu (MH-26, localStorage) có giao diện, nghiệm thu GĐ2, không tính vào chức năng GĐ1; hàng đợi 3 trạng thái (BE-27) GĐ2, ẩn ở bản GĐ1. Thêm MH-24 Liên hệ, MH-25 Điều khoản (GĐ1). Sitemap Hình 5.9 thêm Liên hệ, Đã lưu (nét đứt).
+- **BE-26 `/contact`:** không làm GĐ1 (không có yêu cầu chức năng; tránh lưu dữ liệu cá nhân mới).
+- **Lược đồ:** `products.sku varchar(40) NOT NULL UNIQUE`, `description`, `images jsonb` (CHECK mảng), giữ `image_url` làm ảnh đại diện; `model_versions.metrics jsonb` (CHECK object), `created_at`, `UNIQUE (status) WHERE status='candidate'`; `payment_status` + `refunded`, `payments.refunded_at/refunded_by/refund_note`, CHECK đồng nhất, chỉ mục một phần gồm `refunded`. Kiểm tra PG16: 38/38 (thêm 5). Bảng 5.45, 5.46, 5.44 cập nhật.
+- **API:** Bảng 5.56 cập nhật trường (ProductCard, chi tiết, reviews size 10 + source, cart brand, `POST /orders items`, me/orders, admin/orders sort/counts) + `PATCH /admin/orders/{id}/payment`; đoạn "Phân trang và sắp xếp". C.1: sửa lệch cột UC19/UC21/UC23 (lỗi của bản v4.10.9), thêm `/admin/audit-logs`, `/reviews/{id}/order` (không trả thông tin nhận hàng), `/admin/models/{id}/restore`; dashboard `period`, n_pos/n_neg/n_neu, summary, trung vị. **Bảng C.2** 28 mã lỗi.
+- **Use case:** UC25 luồng 1a Mua ngay, phí giao 30.000 đ hằng số; UC28 bước 1 sắp/đếm, luồng 3b đánh dấu đã hoàn tiền; QT-06 (Bảng 5.17, Hình A.3) thêm nhánh hoàn tiền; UC03 trích 1 khen 1 chê; UC04 + 5.3.6: hòa điểm → nhiều lượt nhắc trước, "Được xếp cao vì" chỉ ≤3 đầu và ≤ nửa danh sách, còn lại "Xếp hạng như vậy vì"; UC12 lọc 7/30/90/all, bỏ hàng rào IQR khỏi GĐ1; UC16 mở đơn chỉ đọc; UC19 bước 5 xem nhật ký + danh sách thao tác (DR-09 trỏ UC19); UC20 tối đa một ứng viên, luồng 3a.
+- **Khác:** 1.3 ngoài phạm vi đổi/quên mật khẩu (Bảng 8.2 tuần 3–4); 4.1.4 dữ liệu trên trình duyệt, thông tin liên hệ mô phỏng, nguồn ảnh Nhóm A; Bảng 8.1 sửa dòng hoàn tiền, thêm nhiều ngành hàng, đồng bộ Đã lưu, mâu thuẫn `feedback_target` một giá trị; 5.3.8 nguyên tắc màu tỉ lệ khen (≥70% xanh, chê > khen cam), truy vết khía cạnh, "Lối tắt cố định"; TC-64, TC-65 (Bảng 5.61), TC-66 (Bảng 5.59).
+- Huy ghi Q4, Q5 "đã xong" nhưng main a023a82 vẫn còn "Thanh toán trực tuyến (giả lập)", chân trang giả lập, PSI 0,2, `RETRAIN_LABEL_TARGET = 400`.
+
+
+## 34. Bản sửa báo cáo của Huy ngày 09/12 (báo cáo v4.10.13)
+
+- File Huy gửi (`Báo_cáo_đồ_án_chuyên_ngành_-_cập_nhật_09-12.docx`, 190 trang, Word, sửa bởi Huy) dựng trên **v4.10.3**: khớp 1.562 khối văn bản với v4.10.3, chỉ 1.373 với v4.10.12. Thiếu toàn bộ phần từ v4.10.4: lược đồ đánh giá TN-1..8, theo dõi mô hình, Bảng 3.1 chiến lược tìm kiếm, QT-02/03/05 bản mới, Hình 5.24–5.25 trạng thái, rà soát Nhóm A (298), C, NF-03 150 ms, batch_schedule, Lighthouse, Bảng C.2... Huy cũng sửa thẳng file báo cáo (trái quy trình chỉ Duy sửa). Bảng F.1 của Huy ghi "phần sửa được tô xanh lá".
+- **Đã chép sang v4.10.13:** xem DACN_01 ghi chú 09/12. MH-24..27 đổi theo số của Huy (So sánh, Đã lưu, Liên hệ, Điều khoản); Đã lưu tính GĐ1 (chỉ là tiện ích giao diện, không thuộc 27 chức năng, không cần Backend) - đảo lại phần "Đã lưu nghiệm thu GĐ2" của 02/12; sitemap vẽ Đã lưu nét liền.
+- **Không lấy:** bìa (BK logo, "GIỚI THIỆU ĐỒ ÁN CHUYÊN NGÀNH", mất tên đề tài, tên sản phẩm, ngày); "Theo góp ý của giảng viên..." (trái quy ước); form Liên hệ/POST /contact + đoạn dữ liệu cá nhân ở 4.1.4 (quyết định 02/12 BE-26 không làm GĐ1); 3 ảnh Phụ lục D (D.1 MH-02, D.2 MH-03, D.3 MH-15) vì dữ liệu mẫu dùng tên máy thật cho Nhóm B (M31, Mi 9T, Oppo A5 2020, Reno3, iPhone 11/XR/8 Plus...), hãng Oppo, iPhone 7 Plus giá 6.990.000 (đúng 22.290.000) và thông số 6,5" AMOLED/6 GB/4000 mAh, A71 8.490.000 (đúng 10.490.000).
+- Đề xuất của Huy rút Phụ lục D còn 3 ảnh: chờ Duy. Báo cáo giữ 23 khung, [CẦN BỔ SUNG] chụp sau khi dữ liệu mẫu dùng đúng danh mục 5.2.6.
+- Repo kiểm 09/12: main a023a82 (02/12), nhánh theme-sao-vang e5642dd (01/12): còn "(giả lập)" ở MH-08 và chân trang, PSI 0,2, RETRAIN_LABEL_TARGET = 400, catalog tên thật, form /contact; mật khẩu tối thiểu 8 ký tự khớp Backend.
+
+
+## 35. Từ v4.10.14 đến v4.10.17 (09/12 - 14/12/2026)
+
+- **Duy chốt 09/12:** Phụ lục D chỉ 3 ảnh (D.1 MH-02, D.2 MH-03, D.3 MH-15); không làm form Liên hệ; bìa và các phần không phải nội dung nhóm tự lo, Claude không sửa.
+- **v4.10.15 - hai thí nghiệm và Phụ lục G.** 7.3.2 (VĐ-1, nhãn gốc UIT-ViSFD): 24,5% bình luận vừa khen vừa chê, 46,5% ở bình luận 4 sao; 32,5% bình luận 4-5 sao có chê, 16,5% bình luận 1-2 sao có khen; hệ số bất định U: Đánh giá chung 0,51, Pin 0,22 (Bảng 7.4, 7.5, Hình 7.1). 7.3.4 (VĐ-4, 7 máy Nhóm A đủ dữ liệu): Kendall τ giữa xếp hạng theo khía cạnh và theo số sao từ 0,14 (Tính năng) đến 0,62 (Bảng 7.7). Đánh số lại Bảng 7.4 → 7.6, 7.5 → 7.8, Hình 7.1 → 7.2. Phụ lục G: Bảng G.1 (hai repo, mã commit), G.2 (16 dòng nội dung → tệp). Mã: `thi_nghiem_7.3.2_7.3.4.zip` → `docs/research/thi_nghiem/` của Aspectra-core; chạy lại ra đúng số.
+- **v4.10.16 - 17 điểm rà soát của nhóm.** 1.1.2, 1.5 gạch đầu dòng; 1.1.4 dựa vào [4] và 7.3.2; 1.3 bỏ "Ngoài phạm vi" (chuyển sang Bảng 8.1); 1.4.2 viết theo kết quả; 2.1.2 thêm công thức (2.1)-(2.4) (P, R, F1; F1 khía cạnh; macro F1 cảm xúc 30 cặp; F1 có điều kiện), softmax và nhiệt độ thành (2.5), (2.6), mọi công thức trong bảng 2 cột không viền; tiêu đề 111 bảng lên trên bảng, tiêu đề hình ở dưới; 4.2.2 chỉ còn câu hỏi; bỏ Thách thức 4, 4.4 sửa theo; **không ghi giai đoạn trong mọi bảng** (bỏ cột GĐ ở Bảng 4.6, 5.20, 5.57 và nhãn "(Giai đoạn 2)" trong ô, tiêu đề bảng; văn bản ngoài bảng vẫn dùng Giai đoạn 1/2 để phân định phạm vi); Chương 8: 8.1 đoạn "Phạm vi yêu cầu" (27 chức năng, 19 đã hiện thực), 8.2 đoạn tám chức năng chuyển sang GĐ2, Bảng 8.2 thêm cột "Kết quả dự kiến"; Phụ lục A, D thêm câu dẫn trước hình. Chờ: phân tích lỗi theo nhóm (Khoa), nguồn Hình 3.1/3.2 (Huy).
+- **v4.10.17 - tài liệu tham khảo.** Kiểm từng mục trên mạng 14/12/2026; thêm tác giả, nơi đăng, tập, số, trang, DOI; nguồn web ghi ngày truy cập; bỏ dấu (*). Sửa [21] (tác giả đúng: K. Q. Tran, Q. P.-M. Huynh, O. T.-H. Le, K. V. Nguyen, N. L.-T. Nguyen); [1], [2], [38] sang bản đã đăng (TKDE 2023; IJCNLP-AACL 2023, tên "A review of datasets for aspect-based sentiment analysis"; Int. J. Asian Language Processing 2024); [20] thay bằng bài BigSeller Blog 19/03/2025 về Shopee; [35] là báo cáo Category Management Report (1995). Chưa xác nhận đủ: [37] (không ghi tập/số), [6] (giữ "et al.").
+- Việc còn mở: `claude/DACN_08_VIEC_CON_LAI.md`.

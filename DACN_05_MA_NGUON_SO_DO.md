@@ -1,7 +1,11 @@
-# Mã nguồn các sơ đồ trong báo cáo (v4.10.9, cập nhật 30/11/2026)
+# Mã nguồn các sơ đồ trong báo cáo (v4.10.17, cập nhật 14/12/2026)
 
 > Dùng để vẽ lại khi sửa báo cáo. PlantUML: `java -jar plantuml.jar -tpng <tệp>.puml` (đã dùng bản 1.2024.7); các tệp `_*.iuml` là style dùng chung, đặt cùng thư mục. Sitemap (Hình 5.9) và CSDL (Hình 5.19–5.22) vẽ bằng Graphviz: `dot -Tpng -Gdpi=170 <tệp>.dot -o <tệp>.png`. Lưu ý cú pháp PlantUML: không dùng dấu `;` bên trong nội dung một bước của sơ đồ hoạt động.
 
+> 14/12 (v4.10.14 - v4.10.17): không đổi mã sơ đồ. Hình mới không có mã ở đây: Hình 7.1 (vẽ bằng matplotlib từ `docs/research/thi_nghiem/`), ảnh công thức (2.1)-(2.6) (matplotlib mathtext).
+> 09/12 (v4.10.13): TK06_sitemap.dot (Hình 5.9): Sản phẩm đã lưu vẽ nét liền (Giai đoạn 1).
+> 02/12 (v4.10.12): schema_spec thêm `products.sku/description/images`, `model_versions.created_at/metrics` + chỉ mục tối đa một ứng viên, `payment_status` thêm `refunded` và `payments.refunded_at/refunded_by/refund_note` (kiem_tra_rang_buoc: 38 thao tác); QT06 (Hình A.3) thêm nhánh hoàn tiền ngoài hệ thống rồi đánh dấu đã hoàn tiền; TK06_sitemap.dot (Hình 5.9) thêm Liên hệ và Sản phẩm đã lưu (nét đứt).
+> 01/12 (v4.10.10): SD01 (Hình 5.10): chỉ sản phẩm đang kinh doanh, mỗi vị trí thứ 5 dành cho sản phẩm chưa đủ dữ liệu, câu giải thích nêu tỉ lệ thô.
 > 30/11 (v4.10.9): thêm bảng `batch_schedule` (một dòng) và cột `aspect_priors.p_global_neg` (schema_spec, gen_sql, gen_erd, gen_concept: 23 thực thể, kiem_tra_rang_buoc: 33 thao tác); TK02 (Hình 5.8) đổi "lệnh chạy batch" thành tác vụ nền trong tiến trình FastAPI; SD03 (Hình 5.12) thêm khóa advisory, quy tắc PUBLISH_PENDING, kết quả hiệu lực, điểm chê, IQR riêng từng nhóm, sửa ghi chú ModelMonitor theo Bảng 5.55.
 > 25/11 (v4.10.5): QT02 (xử lý song song theo đối tượng, đường vào 1b/1c), QT04 (bốn tình huống kích hoạt + điều kiện đủ dữ liệu, điểm duyệt 1 có ý nghĩa thống kê), QT05 (ba đường vào, nhánh dịch vụ, báo cáo định kỳ, làn bộ phận phụ trách) vẽ lại; thêm TK09, TK10 (Hình 5.24, 5.25).
 > 25/11 (v4.10.4): thêm bảng `run_metrics` + enum `monitor_metric` (schema_spec, gen_sql, gen_erd, gen_concept, kiem_tra_rang_buoc: 29 thao tác); SD03 pha 4 thêm ModelMonitor → run_metrics; TK05b thêm ModelMonitor, RunMetricRepository; QT04 bước theo dõi chỉ số + tập mốc.
@@ -614,6 +618,15 @@ if (Đơn hợp lệ?) then (không)
   :Hoàn tồn kho; đơn đã thanh toán online
   được đánh dấu cần hoàn tiền;
   :Thông báo khách hàng;
+  if (Đơn đã thanh toán trực tuyến?) then (có)
+    |Nhân viên bán hàng|
+    :Hoàn tiền cho khách
+    (ngoài hệ thống);
+    :Đánh dấu đã hoàn tiền, kèm ghi chú;
+    |Hệ thống|
+    :Ghi người thực hiện và thời điểm;
+  else (không)
+  endif
   stop
 else (có)
 endif
@@ -715,7 +728,7 @@ else đã chọn
   FE -> R : GET /recommendations?aspects=...&price_max=...
   R -> R : kiểm tra tham số (Pydantic)
   R -> S : recommend(aspects, price_range, limit)
-  S -> SR : for_aspects(aspects, run công bố gần nhất)
+  S -> SR : for_aspects(aspects, run công bố gần nhất,\nchỉ sản phẩm đang kinh doanh)
   SR -> DB : SELECT thống kê theo sản phẩm × khía cạnh
   DB --> SR : n_pos, n_total, smoothed_score
   SR --> S : danh sách thống kê
@@ -728,8 +741,8 @@ else đã chọn
       S -> SC : enough_data(n_total) cho từng khía cạnh
       S -> S : điểm tổng hợp = trung bình smoothed_score\ncủa các khía cạnh đã chọn
     end
-    S -> S : xếp hạng; dành một tỉ lệ vị trí\ncho sản phẩm chưa đủ dữ liệu
-    S -> S : explain(): sinh câu giải thích\n(nêu "chưa đủ dữ liệu" nếu n < 8)
+    S -> S : xếp hạng theo điểm tổng hợp; mỗi vị trí thứ 5\ndành cho sản phẩm có khía cạnh đã chọn dưới 8 lượt nhắc
+    S -> S : explain(): nêu tỉ lệ khen thô và số lượt nhắc\n(nêu "chưa đủ dữ liệu" nếu n < 8)
     S --> R : danh sách gợi ý kèm giải thích
     R --> FE : 200, JSON
     FE --> U : hiển thị danh sách và câu giải thích
@@ -1857,6 +1870,8 @@ n10 [label="Đặt hàng và thanh toán"];
 n11 [label="Thanh toán trực tuyến"];
 n12 [label="Đăng ký / Đăng nhập"];
 n13 [label="Điều khoản sử dụng"];
+n39 [label="Liên hệ"];
+n40 [label="Sản phẩm đã lưu"];
 n14 [label="Tài khoản người mua", penwidth=1.6, fontname="DejaVu Sans Bold"];
 n15 [label="Hồ sơ"];
 n16 [label="Tiêu chí ưu tiên\n(xin sự đồng ý)", fillcolor="#F6F6F4", color="#8A8984", style="rounded,filled,dashed", fontcolor="#555555"];
@@ -1895,6 +1910,8 @@ n9 -> n10;
 n10 -> n11;
 n1 -> n12;
 n1 -> n13;
+n1 -> n39;
+n1 -> n40;
 n0 -> n14;
 n14 -> n15;
 n15 -> n16;
@@ -1926,7 +1943,7 @@ legend [shape=box, style="filled,dashed", fillcolor="#F6F6F4", color="#8A8984", 
 
 ## Cơ sở dữ liệu (mục 5.3.5)
 
-> Ký hiệu chân quạ, vẽ bằng Graphviz. **Nguồn duy nhất là `schema_spec.py`** (25 bảng, 17 kiểu liệt kê; cờ cột `G` = cột Giai đoạn 2): `python3 gen_sql.py` sinh `schema.sql` (kèm trigger chỉ-thêm-dòng của audit_logs), `python3 gen_erd.py` sinh CSDL02–04, `python3 gen_concept.py` sinh CSDL01 (23 thực thể). Kiểm chứng: `psql -f schema.sql` rồi `psql -f kiem_tra_rang_buoc.sql`: **33/33 thao tác vi phạm bị từ chối** trên PostgreSQL 16 (30/11/2026).
+> Ký hiệu chân quạ, vẽ bằng Graphviz. **Nguồn duy nhất là `schema_spec.py`** (25 bảng, 17 kiểu liệt kê; cờ cột `G` = cột Giai đoạn 2): `python3 gen_sql.py` sinh `schema.sql` (kèm trigger chỉ-thêm-dòng của audit_logs), `python3 gen_erd.py` sinh CSDL02–04, `python3 gen_concept.py` sinh CSDL01 (23 thực thể). Kiểm chứng: `psql -f schema.sql` rồi `psql -f kiem_tra_rang_buoc.sql`: **38/38 thao tác vi phạm bị từ chối** trên PostgreSQL 16 (02/12/2026).
 
 ### schema_spec.py
 
@@ -1940,7 +1957,7 @@ ENUMS = {
     "review_source": ["visfd", "user"],
     "order_status": ["pending_payment", "pending_confirmation", "confirmed", "shipping", "delivered", "cancelled"],
     "payment_method": ["cod", "mock_online"],
-    "payment_status": ["pending", "succeeded", "failed", "refund_pending"],
+    "payment_status": ["pending", "succeeded", "failed", "refund_pending", "refunded"],
     "polarity": ["positive", "negative", "neutral"],
     "model_status": ["candidate", "active", "retired"],
     "run_status": ["running", "pending_publish", "published", "superseded", "rejected", "failed"],
@@ -2017,15 +2034,18 @@ table("brands", "catalog", [
 table("products", "catalog", [
     ID,
     ("brand_id", "int", "N", "brands.id"),
+    ("sku", "varchar(40)", "NU", None),
     ("name", "varchar(160)", "N", None),
     ("price", "numeric(12,0)", "N", None),
+    ("description", "text", "", None),
     ("image_url", "text", "", None),
+    ("images", "jsonb DEFAULT '[]'", "N", None),
     ("specs", "jsonb DEFAULT '{}'", "N", None),
     ("data_group", "char(1)", "N", None),
     ("stock", "int DEFAULT 0", "N", None),
     ("status", "product_status DEFAULT 'active'", "N", None),
     ("created_at", "timestamptz DEFAULT now()", "N", None)],
-    checks=["price > 0", "stock >= 0", "data_group IN ('A', 'B')"],
+    checks=["price > 0", "stock >= 0", "data_group IN ('A', 'B')", "jsonb_typeof(images) = 'array'"],
     indexes=["(brand_id, price)", "USING gin (specs)"])
 table("inventory_movements", "catalog", [
     ID,
@@ -2136,10 +2156,14 @@ table("payments", "sales", [
     ("status", "payment_status DEFAULT 'pending'", "N", None),
     ("mock_ref", "varchar(40)", "U", None),
     ("created_at", "timestamptz DEFAULT now()", "N", None),
-    ("completed_at", "timestamptz", "", None)],
-    checks=["amount > 0", "status = 'pending' OR completed_at IS NOT NULL"],
-    indexes=["UNIQUE (order_id) WHERE status IN ('succeeded', 'refund_pending')"],
-    note="Chỉ mục duy nhất một phần: mỗi đơn có tối đa một lần thanh toán thành công.")
+    ("completed_at", "timestamptz", "", None),
+    ("refunded_at", "timestamptz", "", None),
+    ("refunded_by", "bigint", "", "users.id"),
+    ("refund_note", "text", "", None)],
+    checks=["amount > 0", "status = 'pending' OR completed_at IS NOT NULL",
+            "(status = 'refunded') = (refunded_at IS NOT NULL AND refunded_by IS NOT NULL)"],
+    indexes=["UNIQUE (order_id) WHERE status IN ('succeeded', 'refund_pending', 'refunded')"],
+    note="Chỉ mục duy nhất một phần: mỗi đơn có tối đa một lần thanh toán thành công, kể cả khi đã chuyển sang cần hoàn tiền hoặc đã hoàn tiền.")
 table("order_status_history", "sales", [
     ID,
     ("order_id", "bigint", "N", "orders.id"),
@@ -2161,13 +2185,15 @@ table("model_versions", "analysis", [
     ("others_threshold", "real", "N", None),
     ("f1_aspect", "real", "", None),
     ("f1_sentiment", "real", "", None),
+    ("metrics", "jsonb DEFAULT '{}'", "N", None),
     ("status", "model_status DEFAULT 'candidate'", "N", None),
+    ("created_at", "timestamptz DEFAULT now()", "N", None),
     ("approved_by", "bigint", "", "users.id"),
     ("approved_at", "timestamptz", "", None)],
     checks=["temperature > 0", "tau BETWEEN 0 AND 1", "others_threshold BETWEEN 0 AND 1",
-            "status = 'candidate' OR approved_at IS NOT NULL"],
-    indexes=["UNIQUE (status) WHERE status = 'active'"],
-    note="Chỉ mục duy nhất một phần: tại mỗi thời điểm có đúng một mô hình đang hoạt động.")
+            "status = 'candidate' OR approved_at IS NOT NULL", "jsonb_typeof(metrics) = 'object'"],
+    indexes=["UNIQUE (status) WHERE status = 'active'", "UNIQUE (status) WHERE status = 'candidate'"],
+    note="Hai chỉ mục duy nhất một phần: tại mỗi thời điểm có đúng một mô hình đang hoạt động và tối đa một ứng viên.")
 table("analysis_runs", "analysis", [
     ID,
     ("model_version_id", "int", "N", "model_versions.id"),
@@ -2488,7 +2514,7 @@ SET client_min_messages = notice;
 INSERT INTO aspects VALUES ('BATTERY','Pin',3),('CAMERA','Camera',5);
 INSERT INTO users (email,password_hash,full_name,role) VALUES ('a@x.vn','h','Người mua A','buyer'),('b@x.vn','h','Người mua B','buyer'),('nv@x.vn','h','Nhân viên','sales_staff');
 INSERT INTO brands (name) VALUES ('Samsung');
-INSERT INTO products (brand_id,name,price,data_group,stock) VALUES (1,'Galaxy A51',6000000,'A',1),(1,'Galaxy A71',8000000,'A',5);
+INSERT INTO products (brand_id,sku,name,price,data_group,stock) VALUES (1,'SS-A51-128','Galaxy A51',6000000,'A',1),(1,'SS-A71-128','Galaxy A71',8000000,'A',5);
 INSERT INTO orders (code,user_id,idempotency_key,status,payment_method,subtotal,shipping_fee,total,recipient_name,phone,address)
   VALUES ('DH0001',1,'11111111-1111-1111-1111-111111111111','delivered','cod',6000000,30000,6030000,'A','090','HCM');
 INSERT INTO order_items (order_id,product_id,product_name,unit_price,quantity) VALUES (1,1,'Galaxy A51',6000000,1);
@@ -2547,6 +2573,15 @@ SELECT expect_fail('thêm dòng lịch thứ hai', $q$INSERT INTO batch_schedule
 SELECT expect_fail('chu kỳ lịch bằng 0 ngày', $q$UPDATE batch_schedule SET interval_days = 0$q$);
 SELECT expect_fail('bật lịch khi chưa có lần chạy kế tiếp', $q$UPDATE batch_schedule SET next_run_at = NULL$q$);
 SELECT expect_fail('tỉ lệ khen cộng tỉ lệ chê vượt 1', $q$INSERT INTO aspect_priors (aspect_code,p_global,c_value,p_global_neg) VALUES ('BATTERY',0.7,8,0.4)$q$);
+-- Mã sản phẩm, phiên bản mô hình và hoàn tiền (bổ sung)
+SELECT expect_fail('mã sản phẩm trùng', $q$INSERT INTO products (brand_id,sku,name,price,data_group) VALUES (1,'SS-A51-128','Galaxy A51 bản 2',6000000,'A')$q$);
+SELECT expect_fail('danh sách ảnh không phải mảng', $q$UPDATE products SET images = '{"a": 1}' WHERE id = 1$q$);
+INSERT INTO model_versions (name,encoder,artifact_path,temperature,tau,others_threshold,metrics) VALUES ('m3','phobert-base-v2','/models/m3',1.2,0.7,0.5,'{"ece": 0.04}');
+SELECT expect_fail('hai ứng viên cùng lúc', $q$INSERT INTO model_versions (name,encoder,artifact_path,temperature,tau,others_threshold) VALUES ('m4','x','/m4',1,0.5,0.5)$q$);
+UPDATE payments SET status = 'refund_pending' WHERE id = 1;
+SELECT expect_fail('đánh dấu đã hoàn tiền mà không ghi người thực hiện', $q$UPDATE payments SET status = 'refunded', refunded_at = now() WHERE id = 1$q$);
+UPDATE payments SET status = 'refunded', refunded_at = now(), refunded_by = 3, refund_note = 'Chuyển khoản lại' WHERE id = 1;
+SELECT expect_fail('thanh toán thành công mới cho đơn đã hoàn tiền', $q$INSERT INTO payments (order_id,amount,status,completed_at) VALUES (1,6030000,'succeeded',now())$q$);
 -- Truy vấn thống kê theo khía cạnh bằng mệnh đề FILTER (mục 5.2.3)
 INSERT INTO analysis_results (run_id,review_id,is_others,truncated) VALUES (1,1,false,false),(1,2,false,false);
 INSERT INTO aspect_sentiments VALUES (2,'BATTERY','positive',0.95,false),(3,'CAMERA','positive',0.62,true);

@@ -10,7 +10,7 @@
 | Use case GĐ1 (Backend) | 21 + 1 một phần | 22 | UC-A1 một phần |
 | Endpoint GĐ1 (Bảng 5.56, C.1) | 56 | 56 | Xem bảng endpoint (không tính `/health`) |
 | Test case chấp nhận (Bảng 5.58–5.62) | 66 | 66 | Đủ; kết quả cho mục 6.2 ở `phoi_hop/Ket_qua_kiem_thu_6.2.md` (TC-17 mới chạy với mô hình giả) |
-| Màn hình GĐ1 (Bảng 5.57) | 0 | 20 | Huy đã dựng đủ 20 màn hình trên dữ liệu mẫu (repo `Aspectra-ui`); chưa nối API |
+| Màn hình GĐ1 (Bảng 5.57) | 20 | 20 | Nối API thật 18/12 (`Aspectra-ui` main `2240c71`): 20/20 màn hình mở bằng trình duyệt trên backend thật không lỗi; `npm run test:live` 8 luồng đạt |
 | Test tự động | Backend 215, ml 39 | | Chạy trong CI (`.github/workflows/ci.yml`) |
 
 ## Use case Giai đoạn 1
@@ -103,30 +103,30 @@ Tài liệu API khi Backend chạy: <http://localhost:8000/api/v1/docs>.
 
 ## Màn hình Giai đoạn 1 (Bảng 5.57) — Huy
 
-🟡 ở cột Trạng thái: đã dựng giao diện trên dữ liệu mẫu, chưa nối API.
+✅ ở cột Trạng thái: đã nối API thật và mở được bằng trình duyệt trên backend thật (18/12/2026, Chromium không giao diện, không lỗi JavaScript, không yêu cầu API nào lỗi).
 
 | MH | Màn hình | API đã sẵn | Trạng thái |
 |---|---|---|---|
-| MH-01 | Trang chủ và danh mục | ✅ | 🟡 |
-| MH-02 | Chi tiết sản phẩm | ✅ | 🟡 |
-| MH-03 | Gợi ý theo khía cạnh | ✅ | 🟡 |
-| MH-04 | Phân tích tức thời | ✅ | 🟡 |
-| MH-05 | Đăng ký, đăng nhập | ✅ | 🟡 |
-| MH-06 | Giỏ hàng | ✅ | 🟡 |
-| MH-07 | Đặt hàng | ✅ | 🟡 |
-| MH-08 | Thanh toán trực tuyến | ✅ | 🟡 |
-| MH-09 | Kết quả đặt hàng | ✅ | 🟡 |
-| MH-10 | Đơn hàng của tôi | ✅ | 🟡 |
-| MH-11 | Viết đánh giá | ✅ | 🟡 |
-| MH-12 | Bán hàng: danh sách đơn | ✅ | 🟡 |
-| MH-13 | Bán hàng: chi tiết đơn | ✅ | 🟡 |
-| MH-15 | Ngành hàng: tổng quan phản hồi | ✅ | 🟡 |
-| MH-16 | Ngành hàng: sản phẩm và tồn kho | ✅ | 🟡 |
-| MH-17 | Ngành hàng: hồ sơ sản phẩm | ✅ (tóm tắt phản hồi: `/products/{id}/aspects` hoặc `/dashboard/aspects`) | 🟡 |
-| MH-18 | CSKH: tra cứu đánh giá | ✅ | 🟡 |
-| MH-21 | Hệ thống: tài khoản và phân quyền | ✅ | 🟡 |
-| MH-22 | Hệ thống: mô hình phân tích | ✅ | 🟡 |
-| MH-23 | Hệ thống: phân tích lại và phê duyệt | ✅ | 🟡 |
+| MH-01 | Trang chủ và danh mục | ✅ | ✅ |
+| MH-02 | Chi tiết sản phẩm | ✅ | ✅ |
+| MH-03 | Gợi ý theo khía cạnh | ✅ | ✅ |
+| MH-04 | Phân tích tức thời | ✅ | ✅ |
+| MH-05 | Đăng ký, đăng nhập | ✅ | ✅ |
+| MH-06 | Giỏ hàng | ✅ | ✅ |
+| MH-07 | Đặt hàng | ✅ | ✅ |
+| MH-08 | Thanh toán trực tuyến | ✅ | ✅ |
+| MH-09 | Kết quả đặt hàng | ✅ | ✅ |
+| MH-10 | Đơn hàng của tôi | ✅ | ✅ |
+| MH-11 | Viết đánh giá | ✅ | ✅ |
+| MH-12 | Bán hàng: danh sách đơn | ✅ | ✅ |
+| MH-13 | Bán hàng: chi tiết đơn | ✅ | ✅ |
+| MH-15 | Ngành hàng: tổng quan phản hồi | ✅ | ✅ |
+| MH-16 | Ngành hàng: sản phẩm và tồn kho | ✅ | ✅ |
+| MH-17 | Ngành hàng: hồ sơ sản phẩm | ✅ (tóm tắt phản hồi: `/products/{id}/aspects` hoặc `/dashboard/aspects`) | ✅ |
+| MH-18 | CSKH: tra cứu đánh giá | ✅ | ✅ |
+| MH-21 | Hệ thống: tài khoản và phân quyền | ✅ | ✅ |
+| MH-22 | Hệ thống: mô hình phân tích | ✅ | ✅ |
+| MH-23 | Hệ thống: phân tích lại và phê duyệt | ✅ | ✅ |
 
 ## Yêu cầu phi chức năng
 

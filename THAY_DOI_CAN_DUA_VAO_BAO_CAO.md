@@ -159,3 +159,86 @@ Codebase đã làm 4 endpoint `/admin/orders` của Bảng 5.56; test bám TC-41
 | Đơn chờ thanh toán | Không có trong danh sách; nhân viên mở bằng id thì xem được nhưng không đổi được trạng thái (409) | UC28 quy tắc nghiệp vụ: có thể nêu |
 | Thanh toán COD khi nhân viên hủy đơn | `pending` → `failed`, giống khi người mua hủy | Không cần sửa |
 | Nhật ký | Đổi trạng thái ghi `order_status_history`, hoàn tiền ghi `payments.refunded_by`; không ghi thêm `audit_logs` (danh sách thao tác ở UC19 không có xử lý đơn) | Không cần sửa |
+
+## 11. Viết đánh giá và xác nhận khía cạnh (UC10) — bổ sung 18/12/2026
+
+Codebase đã làm 2 endpoint của Bảng 5.56 cho UC10; test bám TC-44 → TC-49, kèm trường hợp bấm gửi hai lần cùng lúc (kết nối thật: một yêu cầu thành công, yêu cầu kia nhận 409). Các điểm báo cáo chưa nêu:
+
+| Điểm | Codebase | Chỗ cần sửa trong báo cáo |
+|---|---|---|
+| Thứ tự ở UC10 bước 4–5 | Gọi mô hình **trước**, rồi mới lưu đánh giá. Nếu mô hình lỗi thì không có gì được lưu và người mua gửi lại được; lưu trước thì người mua bị chặn bởi `ALREADY_REVIEWED` mà không thấy kết quả phân tích | Hình 5.14: có thể đổi thứ tự hai bước, hoặc ghi chú |
+| Dòng đơn không tồn tại | 404 `NOT_FOUND` (Bảng 5.56 chưa ghi 404 cho `POST /order-items/{id}/review`). Dòng đơn của người khác: 403 như luồng 3a | Bảng 5.56: thêm 404 |
+| `review.labels` trong phản hồi | Rỗng: nhãn công khai chỉ có sau lượt batch được công bố. Kết quả phân tích cho người viết nằm ở `analysis` | Không cần sửa |
+| Nhãn mô hình khi xác nhận | Không lưu kết quả phân tích tức thời (lược đồ không có chỗ). Khi người viết gửi xác nhận, Backend chạy lại mô hình trên nội dung đánh giá để lấy `model_polarity`, `model_confidence`; cùng mô hình và cùng văn bản cho cùng kết quả. Nhãn dưới τ cũng tính là nhãn của mô hình (người viết thấy chúng, ghi "chưa chắc chắn") | Mục 5.3.3 "Xử lý đơn và viết đánh giá": có thể thêm một câu |
+| Nội dung `items` khi xác nhận | Chỉ lưu các khía cạnh được gửi; Frontend gửi mọi khía cạnh mô hình nhận ra (giữ, sửa hoặc bỏ) và các khía cạnh người viết thêm. Bỏ (`polarity = null`) một khía cạnh mô hình không nhận ra, mã khía cạnh lạ, khía cạnh lặp, danh sách rỗng: 422 | Bảng 5.56: có thể nêu |
+| Ngày đăng | `posted_at` là ngày viết theo giờ Việt Nam | Không cần sửa |
+
+## 12. Sản phẩm và tồn kho (UC15) — bổ sung 18/12/2026
+
+Codebase đã làm 7 endpoint `/admin/products` của Bảng C.1; test bám TC-51 → TC-53, kèm trường hợp ghi hư hỏng đúng lúc có người đặt chiếc cuối (kết nối thật: tồn kho không âm, lịch sử khớp tồn kho). Các điểm báo cáo chưa nêu:
+
+| Điểm | Codebase | Chỗ cần sửa trong báo cáo |
+|---|---|---|
+| **Nhóm dữ liệu của sản phẩm mới** | `data_group = 'B'` (cột bắt buộc, chỉ nhận A hoặc B). Sản phẩm mới không có bình luận UIT-ViSFD nên xếp vào nhóm danh mục mô phỏng; hàng rào IQR tính trong nhóm B | Mục 5.2.6 hoặc 5.3.5: nêu quy tắc. **Cần Duy duyệt** |
+| Tồn kho ban đầu | Sản phẩm mới có tồn kho 0; muốn bán phải ghi một lần nhập hàng, nên mọi chiếc đều có dòng lịch sử | UC15: có thể nêu |
+| Mã sản phẩm | Bỏ khoảng trắng hai đầu và chuyển chữ hoa (`b23` → `B23`) trước khi kiểm trùng | Không cần sửa |
+| Ảnh | `images` là danh sách ảnh; ảnh đầu tiên thành ảnh đại diện `image_url`. Danh sách rỗng thì không có ảnh đại diện | Mục 5.3.5 (đã nêu hai cột): có thể nêu quy tắc ảnh đầu |
+| `PUT` thiếu `description`, `specs`, `images` | Giữ giá trị cũ; gửi `""` hoặc `[]` để xóa | Không cần sửa |
+| Thông số | Bảng phẳng: khóa là chữ, giá trị là chữ, số hoặc đúng/sai; tối đa 50 dòng | Không cần sửa |
+| Danh sách | Gồm cả sản phẩm ngừng kinh doanh; `q` tìm theo tên hoặc mã; sắp hết là tồn 1–5; mặc định theo thứ tự thêm vào | Không cần sửa |
+| Điều chỉnh tồn kho | Khóa dòng sản phẩm như lúc đặt hàng. Nhập hàng và hư hỏng phải lớn hơn 0; kiểm kê trùng số hiện có trả 422 vì không có gì thay đổi (CHECK `quantity <> 0`). Báo `NEGATIVE_STOCK` kèm tồn hiện tại | UC15 4a: có thể nêu |
+| Lịch sử tồn kho | Trả toàn bộ, mới nhất trước, không chia trang; dòng do đặt hoặc hủy đơn có người thực hiện trống và mã đơn | Không cần sửa |
+| Nhật ký thao tác | Thêm, sửa, ngừng bán sản phẩm không ghi `audit_logs` (danh sách thao tác ở UC19 không có); điều chỉnh tồn kho đã có người thực hiện trong `inventory_movements` | Nếu muốn ghi: thêm vào UC19, DR-09 |
+
+## 13. Tra cứu đánh giá (UC16) — bổ sung 18/12/2026
+
+Codebase đã làm `GET /reviews/search` và `GET /reviews/{id}/order` (Bảng C.1) cho CSKH và quản lý ngành hàng; test bám TC-54. Các điểm báo cáo chưa nêu:
+
+| Điểm | Codebase | Chỗ cần sửa trong báo cáo |
+|---|---|---|
+| Nguồn nhãn | Nhãn lấy từ lượt batch **đã công bố** (cùng nguồn với số liệu công khai), gồm cả nhãn dưới τ kèm `below_tau = true` ("chờ xác nhận"). Đánh giá chưa vào lượt nào thì danh sách nhãn rỗng; chưa có lượt công bố thì lọc theo nhãn trả rỗng | UC16 bước 3: có thể nêu "nhãn của lượt đã công bố" |
+| Lọc theo nhãn | `aspect`, `polarity`, `below_tau` phải đúng **trên cùng một nhãn** (đúng TC-54). `below_tau=false` là nhãn từ τ trở lên | Không cần sửa |
+| Từ khóa | `q` tìm trong nội dung, không phân biệt hoa thường; `%`, `_` là ký tự thường | Không cần sửa |
+| Sắp xếp | Không có `sort_by`: mới nhất trước theo ngày đăng. `created_at` sắp theo ngày đăng (`posted_at`); `confidence` theo độ tin cậy thấp nhất của các nhãn; đánh giá không có nhãn luôn ở cuối | Bảng C.1: có thể đổi tên cột sắp xếp thành ngày đăng |
+| Đánh giá ngừng hiển thị | Chưa lọc `moderation_status` (GĐ1 mọi đánh giá đều `visible`) | Không cần sửa |
+| Đơn liên quan | Trả mã đơn, trạng thái, ngày giao (thời điểm chuyển sang `delivered` trong `order_status_history`), **phương thức** và trạng thái thanh toán (lần thanh toán mới nhất), sản phẩm với tên, đơn giá lúc đặt và số lượng. Không có tên, số điện thoại, địa chỉ người nhận | Bảng C.1: thêm "phương thức thanh toán" nếu Duy đồng ý |
+| 404 | Đánh giá không tồn tại và đánh giá UIT-ViSFD (không gắn đơn) cùng trả `NOT_FOUND` | Không cần sửa |
+| Nhật ký thao tác | Tra cứu chỉ đọc, không ghi `audit_logs` | Không cần sửa |
+
+## 14. Bảng điều khiển phản hồi (UC12) và nhật ký thao tác — bổ sung 18/12/2026
+
+Codebase đã làm `GET /dashboard/aspects` (test bám TC-50, số tính tay) và `GET /admin/audit-logs`. Các điểm báo cáo chưa nêu:
+
+| Điểm | Codebase | Chỗ cần sửa trong báo cáo |
+|---|---|---|
+| **Cách tính theo thời gian** | `product_aspect_summary` chỉ có số liệu toàn thời gian, nên bảng điều khiển đếm lại từ nhãn (từ τ trở lên) của **lượt đã công bố**, lọc theo ngày đăng, rồi làm mịn bằng cùng công thức. Với `period = all` số liệu trùng `product_aspect_summary` (test kiểm) | Mục 5.3.4 hoặc UC12 bước 3: có thể nêu "tính lại từ kết quả của lượt đã công bố" |
+| Khoảng thời gian | `7d` = 7 ngày tính đến `as_of`, gồm cả ngày đó (giờ Việt Nam). Đánh giá không có ngày đăng (973 bình luận UIT-ViSFD) chỉ tính trong `all` | Không cần sửa |
+| **Mốc tính khoảng thời gian** (Duy chốt 18/12, phương án B) | Ngày đăng của bình luận UIT-ViSFD từ 12/2016 đến 08/2020, nên "7 ngày trước hôm nay" luôn rỗng. Các khoảng 7, 30, 90 ngày được tính **lùi từ ngày đăng mới nhất** trong các đánh giá được tính (không quá hôm nay), gồm cả ngày đó; phản hồi trả mốc này ở `as_of` để giao diện ghi "tính đến dd/mm/yyyy". Khi người mua đã viết đánh giá thì mốc là hôm nay. Không sửa dữ liệu gốc | **UC12 bước 3**: "7, 30, 90 ngày gần nhất tính đến ngày đăng mới nhất"; Bảng C.1 thêm `as_of`. Ghi vào DACN_03 |
+| Sản phẩm hiển thị | Sản phẩm đang bán và có ít nhất một đánh giá trong khoảng thời gian; không hiện sản phẩm ngừng kinh doanh | Không cần sửa |
+| Đánh giá được tính | `visible` và đối tượng phản hồi là sản phẩm hoặc chưa phân loại (GĐ1 để trống, Bảng 5.8) | Không cần sửa |
+| `anomaly` | Tính lại bằng IQR hai tầng **riêng từng nhóm dữ liệu** trên cùng khoảng thời gian, trên mọi sản phẩm đang hiện **trước** khi lọc hãng (lọc hãng không làm đổi cờ). Giao diện GĐ1 chưa hiện cờ (UC13 thuộc GĐ2) | Không cần sửa |
+| Thẻ chỉ số | `review_count` = số đánh giá được tính; `negative_rate` = lượt chê / mọi lượt nhắc (từ τ trở lên) | UC12 bước 2: có thể nêu định nghĩa |
+| Trung vị | Trên các ô đủ dữ liệu (≥ 8 lượt nhắc) của khía cạnh; không có ô nào thì `null` | Không cần sửa |
+| Chưa có lượt công bố | 200 với `run_id = null`, danh sách rỗng (tiền điều kiện chưa đạt nhưng không coi là lỗi) | Không cần sửa |
+| Nhật ký thao tác | Mặc định mới nhất trước. `actor` là họ tên, thao tác do lịch tự chạy ghi "Hệ thống". `target` là tên hiển thị: tên tài khoản, "Lượt #12", "Lịch chạy batch", tên sản phẩm, mã đơn, tên mô hình. Sắp `target` theo tên hiển thị này. Các mã `action` đang có: `user.create`, `user.update`, `run.start`, `run.publish`, `run.reject`, `batch.schedule_update`, `batch.schedule_skipped` | Bảng C.1: có thể liệt kê mã action |
+
+## 15. Sắp xếp danh sách tài khoản (BE-12) — bổ sung 18/12/2026
+
+| Điểm | Codebase | Chỗ cần sửa trong báo cáo |
+|---|---|---|
+| `last_login_at` | Thời điểm tạo phiên đăng nhập mới nhất trong `auth_sessions` (mỗi lần đăng nhập tạo một phiên); chưa đăng nhập lần nào thì `null` | Bảng C.1 `GET /admin/users`: thêm trường |
+| Sắp xếp | `sort_by` = `full_name`, `role`, `is_locked`, `last_login_at`; `role` theo thứ tự khai báo của kiểu `user_role` (người mua, bán hàng, ngành hàng, CSKH, quản trị). Không có `sort_by`: thứ tự tạo tài khoản | Bảng C.1: thêm tham số |
+
+## 16. Mô hình: xem, duyệt, khôi phục (UC20, UC22) — bổ sung 18/12/2026
+
+Codebase đã làm `GET /admin/models`, `GET /admin/models/{id}`, `POST /admin/models/{id}/approve`, `/reject`, `/restore`; test bám TC-57. Các điểm báo cáo chưa nêu hoặc phải sửa:
+
+| Điểm | Codebase | Chỗ cần sửa trong báo cáo |
+|---|---|---|
+| **Quay lại mô hình cũ** (Duy đồng ý 02/12) | Khi lượt chạy lại toàn bộ của mô hình mới bị từ chối ở UC23 hoặc kết thúc `failed` (kể cả tiến trình chết giữa chừng), mô hình của lượt đang công bố hoạt động lại và mô hình mới thành `retired`; ghi `audit_logs` `model.rollback`. Chạy lại toàn bộ bằng chính mô hình đang dùng thì không đổi mô hình | **UC23 4a** (và luồng `failed` ở 5.3.3, Hình 5.24): thêm "mô hình trước hoạt động lại, mô hình mới ngừng dùng" |
+| Duyệt khi đang có lượt khác | Đang có lượt chạy: 409 `RUN_IN_PROGRESS`; đang có lượt chờ công bố: 409 `PUBLISH_PENDING`. Không thay đổi gì | UC22: có thể thêm luồng thay thế |
+| `approved_at`, `approved_by` khi từ chối | CHECK của `model_versions` bắt buộc `approved_at` với mọi trạng thái khác `candidate`, nên khi từ chối ứng viên hai cột này ghi **người và thời điểm quyết định**. Lịch sử đầy đủ ở `audit_logs` (`model.approve`, `model.reject`, `model.restore`, `model.rollback`, kèm ghi chú) | Bảng 5.45 (mô tả cột): "thời điểm quyết định gần nhất" |
+| Khôi phục | Chỉ phiên bản `retired`, khi chưa có ứng viên; giữ nguyên `approved_at` cũ (CHECK cho phép), sau đó đi qua đúng hai điểm duyệt | Không cần sửa |
+| Bootstrap, ECE, F1 từng khía cạnh | Đọc từ `model_versions.metrics` do script huấn luyện ghi; Backend trả nguyên đối tượng, không tính lại | Mục 5.3.6: nêu tên khóa khi Khoa chốt |
+| Số đánh giá người viết sửa | Số đánh giá có ít nhất một khía cạnh người viết chọn khác mô hình (kể cả bỏ khía cạnh), tính từ `created_at` của mô hình đang hoạt động; so với mốc 780 (cấu hình `retrain_review_target`). Số ngày từ lần huấn luyện tính từ `created_at` của mô hình đang hoạt động; mốc 90 ngày ở cấu hình `retrain_after_days` | UC20 bước 2: có thể nêu cách đếm |
+| Mô hình suy luận | Sau khi duyệt, phân tích mới (lượt batch, `/analyze`) dùng mô hình đang hoạt động. **Hiện Backend chỉ có mô hình giả nạp một lần**; khi có `PhoBertPredictor` cần nạp theo `artifact_path` của mô hình đang hoạt động | Không cần sửa |

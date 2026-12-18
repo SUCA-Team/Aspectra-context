@@ -32,11 +32,19 @@ Thành phố Hồ Chí Minh, \[tháng/năm\]
 
 TÓM TẮT BÁO CÁO
 
-*\[CẦN BỔ SUNG\] Viết sau cùng, khoảng 250–350 từ: bối cảnh, vấn đề, cách tiếp cận, kết quả chính đạt được ở Giai đoạn 1, và hướng tiếp theo.*
+Khi chọn điện thoại, một người mua có thể ưu tiên thời lượng pin, trong khi người khác quan tâm đến camera. Số sao trung bình không cho biết người viết hài lòng hay thất vọng về từng đặc tính. Trên bộ dữ liệu UIT-ViSFD, 24,5% bình luận vừa khen vừa chê. Trong các cặp bình luận cùng số sao, 31,14% khác cực ở ít nhất một khía cạnh được cả hai nhắc tới.
+
+Đồ án xây dựng Aspectra, hệ thống thương mại điện tử cho phép người mua xem đánh giá và chọn tiêu chí để xếp hạng điện thoại. Nhóm so sánh hai giải pháp phân tích cảm xúc theo khía cạnh trên 2.224 bình luận kiểm thử. Giải pháp dùng TF-IDF và LinearSVC đạt macro F1 nhận diện khía cạnh 73,72% và macro F1 cảm xúc trên 30 cặp khía cạnh và cực 46,06%. Với PhoBERT-base-v2, trung bình ba hạt giống lần lượt là 87,62% và 68,23%. Mô hình đạt ngưỡng nhận diện 80% nhưng còn thiếu 1,77 điểm phần trăm so với ngưỡng cảm xúc 70%.
+
+Để hạn chế ảnh hưởng của số lượt nhắc ít, nhóm chọn tham số làm mịn bằng kiểm định chéo. Với C = 8, sai số ước lượng tỉ lệ khen giảm từ 26,8 xuống 21,1 điểm phần trăm. Trên tám dòng máy có dữ liệu thật, hệ số Kendall τ giữa thứ tự theo khía cạnh và thứ tự theo sao dao động từ 0,14 đến 0,62 tùy tiêu chí. Các bước tiếp theo gồm cải thiện dự đoán cảm xúc, đánh giá khối lượng rà soát nhãn và kiểm chứng mức hữu ích của gợi ý với người mua.
 
 ABSTRACT
 
-*\[CẦN BỔ SUNG\] Bản tiếng Anh của phần tóm tắt.*
+A smartphone buyer may prioritize battery life while another cares most about the camera. An average star rating does not show which features reviewers liked or disliked. In UIT-ViSFD, 24.5% of reviews contain both praise and criticism. Among pairs of reviews with the same star rating, 31.14% express different sentiments about at least one aspect mentioned in both reviews.
+
+This project develops Aspectra, an e-commerce system that lets buyers explore reviews and rank smartphones by their preferred criteria. We compared two approaches to aspect-based sentiment analysis on 2,224 test reviews. TF-IDF with LinearSVC achieved a macro F1 of 73.72% for aspect detection and 46.06% across 30 aspect–sentiment pairs. PhoBERT-base-v2 averaged 87.62% and 68.23%, respectively, across three random seeds. It met the 80% detection target but fell 1.77 percentage points short of the 70% sentiment target.
+
+To account for aspects with few mentions, we selected a smoothing parameter through cross-validation. With C = 8, the error in estimating the proportion of positive mentions fell from 26.8 to 21.1 percentage points. Across eight smartphone models with real review data, Kendall’s τ between aspect-based and star-based rankings ranged from 0.14 to 0.62 depending on the criteria. Future work will focus on improving sentiment predictions, assessing the workload of manual label review and evaluating how useful buyers find the recommendations.
 
 MỤC LỤC
 
@@ -307,15 +315,15 @@ Bảng 5.61. Test case nhóm mua bán và đánh giá sau mua
 
 Bảng 5.62. Test case nhóm quản trị
 
-Bảng 6.1. Macro F1 cảm xúc 30 cặp (%) của GP-2 trên tập kiểm định qua tám epoch
+Bảng 6.1. Macro F1 cảm xúc 30 cặp (%) của GP-2 và ViSoBERT trên tập kiểm định qua 12 epoch
 
-Bảng 6.2. Độ chính xác và tỉ lệ gắn cờ theo ngưỡng τ trên tập kiểm định (3.454 nhãn khía cạnh dự đoán)
+Bảng 6.2. Độ chính xác và tỉ lệ gắn cờ theo ngưỡng τ trên tập kiểm định (3.641 nhãn khía cạnh dự đoán)
 
 Bảng 7.1. Đối sánh kết quả hai giải pháp, mô hình đối chứng và các mốc đã công bố
 
-Bảng 7.2. F1 nhận diện từng khía cạnh trên tập kiểm thử
+Bảng 7.2. Kết quả theo từng khía cạnh trên tập kiểm thử
 
-Bảng 7.3. Kết quả của GP-2 trên hai tập con có và không có teencode
+Bảng 7.3. Kết quả của GP-2 và ViSoBERT trên hai tập con có và không có teencode
 
 Bảng 7.4. Hồ sơ cảm xúc theo khía cạnh của bình luận ở từng mức sao (UIT-ViSFD, nhãn gốc)
 
@@ -461,13 +469,13 @@ Xây dựng một ứng dụng web bán lẻ trực tuyến cho ngành hàng thi
 
 - Định lượng lượng thông tin bị che giấu bởi số sao trên 11.122 bình luận của UIT-ViSFD: 46,5% bình luận 4 sao vừa khen vừa chê, và số sao chỉ giải thích được khoảng 22% độ bất định về cực cảm xúc của khía cạnh Pin (mục 7.3.2).
 
-- Đối sánh hai giải pháp cho bài toán ACSA tiếng Việt trên cùng tập dữ liệu chuẩn. GP-2 (PhoBERT-base-v2) cao hơn GP-1 (TF-IDF và hồi quy logistic) 8,30 điểm F1 nhận diện khía cạnh và 12,00 điểm macro F1 cảm xúc. Tính trên mười một nhãn như công trình công bố bộ dữ liệu, F1 nhận diện khía cạnh của GP-2 đạt 86,41%, cao hơn mức 84,48% của công trình đó \[4\]. Với F1 cảm xúc, các công trình đã công bố không nêu cách tính nên chưa so sánh trực tiếp được (mục 7.3.1).
+- Trên 2.224 bình luận kiểm thử của UIT-ViSFD, GP-2 (PhoBERT-base-v2) đạt macro F1 trung bình 87,62% cho nhận diện khía cạnh và 68,23% cho cảm xúc trên 30 cặp. GP-1 (TF-IDF và LinearSVC) đạt lần lượt 73,72% và 46,06% (mục 7.3.1).
 
 - Xác định tham số làm mịn của công thức tính điểm khía cạnh bằng kiểm định chéo thay vì quy tắc kinh nghiệm. Với C = 8, sai số ước lượng tỉ lệ khen là 21,1 điểm phần trăm, thấp hơn khi dùng tỉ lệ thô (26,8 điểm) và khi chỉ dùng trung bình toàn hệ thống (24,6 điểm) (mục 7.3.3).
 
 - Cho thấy xếp hạng theo khía cạnh khác xếp hạng theo số sao trung bình mà các trang thương mại điện tử đang dùng: trên tám dòng máy có dữ liệu thật, hệ số Kendall τ giữa hai thứ tự chỉ từ 0,14 đến 0,62 tùy tiêu chí người mua chọn (mục 7.3.4).
 
-- Phân tích lỗi theo nhóm: mỉa mai, phủ định, và khen chê lẫn lộn trong một câu (mục 7.3.5). \[CẦN BỔ SUNG\] Kết quả theo từng nhóm lỗi của GP-1 và GP-2, tính từ tệp dự đoán trên tập kiểm thử.
+- Phân tích lỗi cho thấy GP-2 bỏ sót ít khía cạnh hơn GP-1 (411 so với 1.644), nhưng gán thừa nhiều hơn (1.092 so với 544) trên cùng tập kiểm thử ở hạt giống 42 (mục 7.3.5).
 
 1.5. Cấu trúc báo cáo
 
@@ -2172,7 +2180,7 @@ MongoDB bị loại ở tiêu chí đầu tiên: dữ liệu của đề tài c�
 | GP-1   | Mô hình cơ sở cổ điển | Biểu diễn văn bản bằng TF-IDF, phân loại bằng máy vectơ hỗ trợ hoặc hồi quy logistic, một bộ phân loại cho mỗi khía cạnh      | Mốc so sánh thấp nhất |
 | GP-2   | PhoBERT đa đầu ra     | Tinh chỉnh PhoBERT base-v2, một tầng phân loại tuyến tính giải quyết đồng thời mười bài toán bốn lớp và một bài toán nhị phân | Giải pháp chính       |
 
-**Lý do chọn hai giải pháp này.** GP-1 (TF-IDF và hồi quy logistic) cần thiết để chứng minh rằng mô hình ngôn ngữ tiền huấn luyện thực sự mang lại cải thiện, chứ không phải bài toán vốn đã dễ. Hai giải pháp dùng chung một đường ống tiền xử lý và một khung đánh giá, nên khác biệt quan sát được đến từ mô hình chứ không từ cách xử lý dữ liệu. Một giải pháp thứ ba dùng encoder đa ngữ XLM-R, để kiểm chứng lựa chọn mô hình đơn ngữ, được đưa vào hướng phát triển (Bảng 8.1). Trên UIT-ViSFD, PhoBERT và XLM-R chỉ chênh nhau 0,26 điểm trong kết quả đã công bố \[40\]; so sánh giữa hai mô hình được trình bày ở bảng đối sánh mô hình nền dưới đây.
+**Lý do chọn hai giải pháp này.** GP-1 (TF-IDF và LinearSVC) cần thiết để chứng minh rằng mô hình ngôn ngữ tiền huấn luyện thực sự mang lại cải thiện, chứ không phải bài toán vốn đã dễ. Hai giải pháp dùng chung một đường ống tiền xử lý và một khung đánh giá, nên khác biệt quan sát được đến từ mô hình chứ không từ cách xử lý dữ liệu. Một giải pháp thứ ba dùng encoder đa ngữ XLM-R, để kiểm chứng lựa chọn mô hình đơn ngữ, được đưa vào hướng phát triển (Bảng 8.1). Trên UIT-ViSFD, PhoBERT và XLM-R chỉ chênh nhau 0,26 điểm trong kết quả đã công bố \[40\]; so sánh giữa hai mô hình được trình bày ở bảng đối sánh mô hình nền dưới đây.
 
 **Lựa chọn mô hình nền cho giải pháp chính.** Nhóm đối sánh sáu ứng viên theo các tiêu chí sau; mỗi tiêu chí trả lời một câu hỏi có ảnh hưởng trực tiếp tới đề tài:
 
@@ -2195,7 +2203,7 @@ MongoDB bị loại ở tiêu chí đầu tiên: dữ liệu của đề tài c�
 | Loại                                     | Mã hóa, phân loại                                                                                                      | Mã hóa, phân loại             | Mã hóa đa ngữ, phân loại                     | Mã hóa, phân loại                                   | Sinh văn bản                           | Sinh văn bản                     |
 | Số tham số                               | 135 triệu \[7\]                                                                                                        | 370 triệu \[7\]               | 270 triệu \[42\]                             | 97 triệu \[41\]                                     | 866 triệu \[43\]                       | Không công bố                    |
 | Dữ liệu tiền huấn luyện                  | 20GB báo chí, Wikipedia và 120GB văn bản web OSCAR \[17\]                                                              | 20GB báo chí, Wikipedia \[7\] | 2,5TB, 100 ngôn ngữ; 137GB tiếng Việt \[42\] | Khoảng 1GB bình luận mạng xã hội \[41\]             | 138GB văn bản web tiếng Việt \[43\]    | Không công bố                    |
-| Kết quả trên UIT-ViSFD, macro F1 cảm xúc | Bản gốc: 74,44% \[40\]; 78,76% khi kèm tiền xử lý \[5\]; nhóm đo: 66,40 ± 0,66% (30 cặp), 80,53 ± 0,65% (có điều kiện) | Chưa có                       | 74,18% \[40\]                                | Chưa có; nhóm đo: 74,76 ± 0,68% (có điều kiện)      | 81,10% \[40\]                          | Chưa tìm thấy                    |
+| Kết quả trên UIT-ViSFD, macro F1 cảm xúc | Bản gốc: 74,44% \[40\]; 78,76% khi kèm tiền xử lý \[5\]; nhóm đo: 68,23 ± 1,16% (30 cặp), 82,16 ± 0,19% (có điều kiện) | Chưa có                       | 74,18% \[40\]                                | Chưa có; nhóm đo: 66,19 ± 1,09% (30 cặp), 81,31 ± 0,22% (có điều kiện)      | 81,10% \[40\]                          | Chưa tìm thấy                    |
 | Tham khảo: macro F1 trên ViSpamReviews   | Bản gốc: 76,18% \[41\]                                                                                                 | 76,88% \[41\]                 | 76,55% \[41\]                                | 79,06% \[41\]                                       | \-                                     | \-                               |
 | Dạng đầu ra                              | Xác suất cho từng nhãn, hiệu chuẩn được                                                                                | Như bên trái                  | Như bên trái                                 | Như bên trái                                        | Chuỗi văn bản, phải tách ra thành nhãn | Văn bản tự do                    |
 | Tiền xử lý bắt buộc                      | Tách từ bằng VnCoreNLP                                                                                                 | Tách từ                       | Không                                        | Không                                               | Không                                  | Không                            |
@@ -2215,7 +2223,7 @@ MongoDB bị loại ở tiêu chí đầu tiên: dữ liệu của đề tài c�
 
 **Những đánh đổi được chấp nhận.** Thứ nhất, PhoBERT-base-v2 không phải lựa chọn cho kết quả cao nhất đã công bố trên UIT-ViSFD; mục tiêu của đề tài là tái lập mức 78,76% chứ không phải vượt các kết quả đã công bố. Thứ hai, ViSoBERT vượt PhoBERT trên cả năm tác vụ văn bản mạng xã hội tiếng Việt mà nhóm tác giả thử nghiệm \[41\], nên là ứng viên hàng đầu cho hướng phát triển; đề tài chưa dùng vì chưa có kết quả trên UIT-ViSFD để đối chiếu và giấy phép chỉ cho phép dùng trong nghiên cứu. Thứ ba, PhoBERT bắt buộc tách từ trước, thêm một bước vào đường ống (mục 5.2.6). Thứ tư, bản v2 dùng giấy phép AGPL-3.0, có nghĩa vụ công bố mã nguồn khi cung cấp hệ thống dưới dạng dịch vụ mạng; trong phạm vi đồ án học thuật điều này không gây trở ngại, và PhoBERT-base bản gốc với giấy phép MIT là phương án dự phòng có cùng kiến trúc.
 
-**Kiểm chứng bằng thực nghiệm.** Sau khi chốt lựa chọn, nhóm huấn luyện cả PhoBERT-base-v2 và ViSoBERT với cùng đầu ra (mười softmax bốn lớp và một sigmoid), cùng độ dài 160 token và cùng ba hạt giống trên phân chia chuẩn của UIT-ViSFD. PhoBERT-base-v2 cho F1 nhận diện khía cạnh 88,89 ± 0,50% so với 84,09 ± 0,53% của ViSoBERT, và F1 cảm xúc có điều kiện 80,53 ± 0,65% so với 74,76 ± 0,68% (mục 7.3.1), nên lựa chọn được giữ nguyên. Giả thuyết ViSoBERT xử lý tốt hơn các biến thể teencode ngoài từ điển, do không qua bước tách từ, chưa được kiểm chứng và được ghi ở Bảng 8.1.
+**Kiểm chứng bằng thực nghiệm.** Sau khi chốt lựa chọn, nhóm huấn luyện cả PhoBERT-base-v2 và ViSoBERT với cùng đầu ra (mười softmax bốn lớp và một sigmoid), cùng độ dài 160 token và cùng ba hạt giống trên phân chia chuẩn của UIT-ViSFD. Trên ba hạt giống, PhoBERT-base-v2 và ViSoBERT đạt macro F1 cảm xúc 30 cặp lần lượt là 68,23% và 66,19%. Khoảng tin cậy của chênh lệch ở hạt giống 42 chứa 0 (mục 7.3.1).
 
 **Lý do không chọn hướng mô hình sinh.** Trên UIT-ViSFD, hướng sinh văn bản hiện cho kết quả cao nhất đã công bố, với viT5-large đạt 81,10% \[40\]. Nhóm vẫn không chọn hướng này vì bốn lý do: backend cần đầu ra có cấu trúc kèm xác suất cho từng khía cạnh để xếp hạng và chọn ngưỡng rà soát; mô hình phân loại dễ áp dụng hàm mất mát có trọng số cho các khía cạnh hiếm; mô hình sinh lớn hơn nhiều và giải mã tuần tự nên tốn tài nguyên suy luận; và thời lượng cùng tài nguyên tính toán của đồ án có hạn. Hướng này được nêu ở mục 8.2 như một khả năng phát triển.
 
@@ -2247,7 +2255,7 @@ Hình 5.6 tóm tắt đường ống chuẩn bị dữ liệu. Đường ống c
 
 **Bước 2 - Chuẩn hóa văn bản.** Văn bản được đưa về dạng Unicode NFC. Tiếp theo là chuẩn hóa kiểu đặt dấu: tiếng Việt có hai cách đặt dấu thanh ở vần “oa, oe, uy”, ví dụ “khỏe” và “khoẻ”. Trong tập huấn luyện có 398 bình luận dùng kiểu “khỏe” và 203 bình luận dùng kiểu “khoẻ”. Từ điển của bộ tách từ VnCoreNLP chỉ chứa kiểu “khoẻ, hoạ, tuỳ, xoá” (nhóm kiểm tra trực tiếp trong tệp từ điển), nên văn bản được chuẩn hóa về kiểu này để bộ tách từ nhận ra từ. Cuối cùng, dấu câu dính liền giữa hai chữ được tách bằng một khoảng trắng, ví dụ “hết pin.còn” thành “hết pin. còn”; quy tắc chỉ áp dụng giữa hai chữ cái nên không ảnh hưởng số thập phân như “6.3 inch”. Trường hợp này xuất hiện ở 1.367 bình luận, tức 17,6% tập huấn luyện.
 
-**Bước 3 - Thay teencode theo từ điển đóng băng.** Từ điển được lập chỉ từ tập huấn luyện. Nhóm liệt kê các từ không có trong danh sách âm tiết của từ điển VnCoreNLP, xếp theo số bình luận chứa từ đó, rồi đọc ngữ cảnh để chọn cách thay. Kết quả là 43 mục. Từ mang nhiều nghĩa như “h” (giờ, hay mạng H+), “s” (sao, giây), “m”, “t”, “p”, “g”, “tr” không được đưa vào; các đơn vị dính liền với số như “500k”, “4tr”, “30p” được giữ nguyên vì cần ngữ cảnh số để hiểu. Tên riêng và thuật ngữ tiếng Anh như “game”, “camera”, “wifi”, “lag” cũng được giữ nguyên.
+**Bước 3 - Thay teencode theo từ điển đóng băng.** Từ điển được lập chỉ từ tập huấn luyện. Nhóm liệt kê các từ không có trong danh sách âm tiết của từ điển VnCoreNLP, xếp theo số bình luận chứa từ đó, rồi đọc ngữ cảnh để chọn cách thay. Bản gốc có 43 mục. Do thiếu tệp gốc, các lượt chạy ở Chương 6 và 7 dùng bản phục dựng 27 mục trong `teencode_27.json` (Bảng 5.40). Từ mang nhiều nghĩa như “h” (giờ, hay mạng H+), “s” (sao, giây), “m”, “t”, “p”, “g”, “tr” không được đưa vào; các đơn vị dính liền với số như “500k”, “4tr”, “30p” được giữ nguyên vì cần ngữ cảnh số để hiểu. Tên riêng và thuật ngữ tiếng Anh như “game”, “camera”, “wifi”, “lag” cũng được giữ nguyên.
 
 ***Bảng 5.40.** Một số mục trong từ điển teencode*
 
@@ -2258,9 +2266,9 @@ Hình 5.6 tóm tắt đường ống chuẩn bị dữ liệu. Đường ống c
 | Danh từ trong ngành hàng | đt, dt → điện thoại; sp → sản phẩm; nv → nhân viên; tgdd, tgdđ → thế giới di động; ss → samsung; wf → wifi |
 | Đại từ, xưng hô          | mk, mik → mình; mn → mọi người; ae → anh em; ng → người                                                    |
 
-Từ điển chạm tới 50,5% bình luận của tập huấn luyện với 8.257 lượt thay; áp dụng nguyên trạng cho tập kiểm định và kiểm thử, tỉ lệ lần lượt là 51,0% và 52,0%. Tác dụng của bước này lên macro F1 chưa được đo, vì PhoBERT đã gặp nhiều cách viết tắt trong dữ liệu tiền huấn luyện. Thành viên phụ trách AI so sánh mô hình có và không có bước thay teencode trên tập kiểm định rồi mới chốt; tập kiểm thử không được dùng cho quyết định này.
+Với từ điển phục dựng, 1.082 trong 2.224 bình luận kiểm thử (48,65%) chứa ít nhất một mục. Nhóm quyết định giữ bước thay teencode dựa trên thí nghiệm bật và tắt bước này trên tập kiểm định (mục 6.1).
 
-**Bước 4 - Tách từ.** Cả GP-1 (TF-IDF và hồi quy logistic) và GP-2 (PhoBERT-base-v2) dùng VnCoreNLP (mục 5.2.5), nên hai giải pháp nhận cùng một đầu vào.
+**Bước 4 - Tách từ.** Cả GP-1 (TF-IDF và LinearSVC) và GP-2 (PhoBERT-base-v2) dùng VnCoreNLP (mục 5.2.5), nên hai giải pháp nhận cùng một đầu vào.
 
 **Bước 5 - Chuyển nhãn.** Chuỗi nhãn gốc của UIT-ViSFD có dạng một danh sách cặp khía cạnh và cực, ví dụ “{BATTERY#Negative};{GENERAL#Positive};{OTHERS};”. Mỗi bình luận được chuyển thành một vectơ mười vị trí theo thứ tự cố định của mười khía cạnh, mỗi vị trí nhận một trong bốn giá trị: 0 không đề cập, 1 tích cực, 2 tiêu cực, 3 trung tính; cộng một giá trị nhị phân cho nhãn Đánh giá khác. Với ví dụ trên, vị trí Pin nhận 2, vị trí Đánh giá chung nhận 1, tám vị trí còn lại nhận 0, và nhãn Đánh giá khác nhận 1. Hàm chuyển đổi kiểm tra ngược: ghép vectơ trở lại thành chuỗi phải ra đúng tập nhãn gốc.
 
@@ -2640,7 +2648,7 @@ Lựa chọn còn lại là nhóm tự quy ước con số. Nhóm loại phươn
 
 **Cơ chế xếp hạng.** Người mua chọn các khía cạnh ưu tiên. Hệ thống tính điểm tổng hợp của mỗi sản phẩm từ điểm đã làm mịn ở đúng các khía cạnh được chọn, xếp hạng theo điểm tổng hợp, rồi sinh câu giải thích dựa trên các tỉ lệ đã tính. Đây là gợi ý dựa trên nội dung, không phải lọc cộng tác, nên không yêu cầu định danh người dùng hay lịch sử hành vi.
 
-**Ngưỡng rà soát thủ công.** Sau khi hiệu chuẩn bằng nhiệt độ (mục 2.2.5), ngưỡng τ phân luồng giữa tự động hóa và rà soát thủ công được chọn trên tập kiểm định. Mô hình chạy trên toàn bộ tập kiểm định để lấy độ tin cậy đã hiệu chuẩn; nhóm khảo sát các giá trị τ từ 0,50 đến 0,95 và với mỗi giá trị tính hai đại lượng: độ chính xác của các dự đoán có độ tin cậy từ τ trở lên, và tỉ lệ dự đoán rơi xuống dưới τ. Hai mục tiêu ban đầu là độ chính xác của luồng tự động khoảng 92% đến 95% và khối lượng đẩy sang hàng đợi rà soát từ 10% đến 20%. Đường cong đo được (Bảng 6.2) cho thấy hai mục tiêu này không đạt cùng lúc: độ chính xác 92,38% cần τ = 0,90, khi đó 36,57% nhãn bị gắn cờ; còn giữ tỉ lệ gắn cờ dưới 20% thì độ chính xác không vượt 88,51%. Nhãn dưới τ bị loại khỏi thống kê, nên τ cao làm nhiều khía cạnh rơi xuống dưới ngưỡng hiển thị n ≥ 8. Nhóm chọn τ = 0,80, với độ chính xác 89,66% và tỉ lệ gắn cờ 22,73% (mục 6.1); tỉ lệ 22,73% là giá trị nền của chỉ số below_tau_rate khi vận hành (Bảng 5.55).
+**Ngưỡng rà soát thủ công.** Sau khi hiệu chuẩn bằng nhiệt độ (mục 2.2.5), ngưỡng τ phân luồng giữa tự động hóa và rà soát thủ công được chọn trên tập kiểm định. Mô hình chạy trên toàn bộ tập kiểm định để lấy độ tin cậy đã hiệu chuẩn; nhóm khảo sát các giá trị τ từ 0,50 đến 0,95 và với mỗi giá trị tính hai đại lượng: độ chính xác của các dự đoán có độ tin cậy từ τ trở lên, và tỉ lệ dự đoán rơi xuống dưới τ. Hai mục tiêu ban đầu là độ chính xác của luồng tự động khoảng 92% đến 95% và khối lượng đẩy sang hàng đợi rà soát từ 10% đến 20%. Không mức nào đạt đồng thời hai mục tiêu (Bảng 6.2). Do nhãn dưới τ bị loại khỏi thống kê, tăng τ có thể làm số lượt nhắc hợp lệ giảm xuống dưới ngưỡng hiển thị n ≥ 8.
 
 **Thiết kế huấn luyện.** Hai giải pháp nhận cùng đầu vào là văn bản sau bước 1 đến 4 của đường ống ở mục 5.2.6 và cùng cách chuyển nhãn ở bước 5, nên khác biệt kết quả chỉ đến từ mô hình. Bảng dưới là cấu hình khởi đầu. Các giá trị trong ngoặc là tập giá trị được thử; lựa chọn cuối cùng chỉ dựa trên macro F1 cảm xúc trên tập kiểm định, đúng nguyên tắc ở mục 5.2.7.
 
@@ -2657,9 +2665,9 @@ Lựa chọn còn lại là nhóm tự quy ước con số. Nhóm loại phươn
 | Độ lặp lại           | Hạt giống ngẫu nhiên cố định                                                                                             | Chạy cấu hình cuối với ba hạt giống, báo cáo trung bình và độ lệch chuẩn                                                                                                                                 |
 | Phần cứng            | CPU                                                                                                                      | GPU khi huấn luyện; suy luận trên CPU (mục 5.3.1)                                                                                                                                                        |
 
-**Hiệu chuẩn và ngưỡng.** Sau khi chốt cấu hình, tham số nhiệt độ T của GP-2 (PhoBERT-base-v2) được học trên tập kiểm định bằng cách cực tiểu hóa negative log-likelihood, giữ nguyên trọng số mô hình (mục 2.2.5). Mức độ hiệu chuẩn được đo bằng sai số hiệu chuẩn kỳ vọng (ECE) \[22\] trước và sau khi chia cho T. Ngưỡng τ được chọn sau bước này, theo quy trình ở đoạn trên. Ngưỡng cho nhãn nhị phân Đánh giá khác cũng được chọn trên tập kiểm định. GP-1 (TF-IDF và hồi quy logistic) dùng hồi quy logistic khi cần xác suất, vì LinearSVC không trả về xác suất.
+**Hiệu chuẩn và ngưỡng.** Sau khi chốt cấu hình, tham số nhiệt độ T của GP-2 (PhoBERT-base-v2) được học trên tập kiểm định bằng cách cực tiểu hóa negative log-likelihood, giữ nguyên trọng số mô hình (mục 2.2.5). Mức độ hiệu chuẩn được đo bằng sai số hiệu chuẩn kỳ vọng (ECE) \[22\] trước và sau khi chia cho T. Ngưỡng τ được chọn sau bước này, theo quy trình ở đoạn trên. GP-2 dùng ngưỡng 0,5 cho đầu sigmoid Đánh giá khác. Với GP-1, nhóm hiệu chuẩn điểm quyết định của LinearSVC trên tập kiểm định để thu xác suất.
 
-Giá trị T, ngưỡng Đánh giá khác và ngưỡng τ = 0,80 của phiên bản mô hình đầu tiên được trình bày ở mục 6.1 (Bảng 6.2).
+Mục 6.1 trình bày kết quả hiệu chuẩn và đối chiếu ngưỡng cũ τ = 0,80 với đề xuất τ = 0,95.
 
 **Lược đồ đánh giá mô hình.** Việc đánh giá gồm bốn phần: ma trận thí nghiệm so sánh nhiều mô hình và nhiều cách làm trên cùng một mô hình (Bảng 5.51), bộ thước đo gồm cả các thước đo ngoài macro F1 (Bảng 5.52), bộ kiểm thử theo tình huống (Bảng 5.53) và mẫu nhật ký cho từng lượt chạy (Bảng 5.54). Mọi lựa chọn cấu hình dựa trên tập kiểm định; với cấu hình cuối của mỗi giải pháp, mỗi hạt giống chạy tập kiểm thử một lần (mục 5.2.7).
 
@@ -2667,7 +2675,7 @@ Giá trị T, ngưỡng Đánh giá khác và ngưỡng τ = 0,80 của phiên b
 
 | **Mã** | **Mô hình**                        | **Biến thể được thử**                                                                                                                                               | **Câu hỏi cần trả lời**                                                                                      | **Tập dữ liệu**                                   |
 |--------|------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|---------------------------------------------------|
-| TN-1   | GP-1: TF-IDF và hồi quy logistic   | Hệ số điều chuẩn trong (0,1; 1; 10); có và không thay teencode                                                                                                      | Mô hình cổ điển đạt tới đâu; làm mốc để đo phần cải thiện của mô hình tiền huấn luyện                        | Chọn trên tập kiểm định; tập kiểm thử một lần     |
+| TN-1   | GP-1: TF-IDF với hồi quy logistic hoặc LinearSVC   | Hệ số điều chuẩn trong (0,1; 1; 10); có và không thay teencode                                                                                                      | Mô hình cổ điển đạt tới đâu; làm mốc để đo phần cải thiện của mô hình tiền huấn luyện                        | Chọn trên tập kiểm định; tập kiểm thử một lần     |
 | TN-2   | GP-2: PhoBERT-base-v2              | Tốc độ học (2e-5; 3e-5; 5e-5); có và không thay teencode                                                                                                            | Cấu hình nào cho macro F1 cảm xúc cao nhất; bước thay teencode đóng góp bao nhiêu                            | Tập kiểm định                                     |
 | TN-3   | GP-2, cấu hình tốt nhất của TN-2   | 8 và 12 epoch                                                                                                                                                       | Mô hình đã hội tụ chưa, vì F1 trên tập kiểm định vẫn tăng ở epoch 8 (Bảng 6.1)                               | Tập kiểm định                                     |
 | TN-4   | GP-2, cấu hình cuối                | Ba hạt giống 42, 100, 2026                                                                                                                                          | Kết quả dao động bao nhiêu giữa các lần huấn luyện                                                           | Tập kiểm thử, mỗi hạt giống một lần               |
@@ -2692,7 +2700,7 @@ Các mô hình khác đã đối sánh ở Bảng 5.38, như PhoBERT-large, XLM-
 | Độ tin cậy   | Độ chính xác của nhãn giữ lại; tỉ lệ nhãn dưới τ              | Theo từng nhãn khía cạnh dự đoán, với mỗi giá trị τ                                                           | Chọn τ (Bảng 6.2); giá trị nền khi vận hành                                                                                       |
 | Vận hành     | Thời gian suy luận trên CPU                                   | Một bình luận (trung vị và P95), tính cả bước tách từ; một batch                                              | NF-03                                                                                                                             |
 | Độ ổn định   | Độ lệch chuẩn qua ba hạt giống                                | Trên tập kiểm thử                                                                                             | Biết chênh lệch nào giữa hai mô hình là đáng kể                                                                                   |
-| Độ ổn định   | Chênh lệch F1 giữa tập con có và không có teencode            | Chia tập kiểm thử theo từ điển teencode 43 mục                                                                | Mức phụ thuộc vào bước thay teencode                                                                                              |
+| Độ ổn định   | Chênh lệch F1 giữa tập con có và không có teencode            | Chia tập kiểm thử theo từ điển teencode 27 mục                                                                | Mức phụ thuộc vào bước thay teencode                                                                                              |
 | Độ ổn định   | Tỉ lệ đúng trên bộ kiểm thử theo tình huống                   | Theo từng tình huống ở Bảng 5.53                                                                              | Chẩn đoán lỗi (mục 7.3.5)                                                                                                         |
 
 **Kiểm thử theo tình huống.** Macro F1 cho biết mô hình đúng bao nhiêu nhưng không cho biết mô hình sai ở loại câu nào. Nhóm áp dụng cách kiểm thử hành vi CheckList \[66\] với ba loại: kiểm thử chức năng tối thiểu (MFT) dùng các câu ngắn có nhãn rõ ràng; kiểm thử bất biến (INV) đổi một chi tiết không liên quan, nhãn không được đổi; kiểm thử định hướng (DIR) sửa câu theo một hướng biết trước, độ tin cậy của cực tương ứng phải đổi theo hướng đó. Mỗi tình huống có từ 20 đến 50 câu, lấy từ tập kiểm thử theo từ khóa hoặc do hai thành viên viết và gắn nhãn độc lập; chỉ giữ những câu hai người gán nhãn trùng nhau. Hai tình huống cuối là tập con của tập kiểm thử chứ không phải câu viết mới. Bộ câu chỉ dùng để chẩn đoán, không dùng để chọn cấu hình.
@@ -2740,10 +2748,10 @@ Các mô hình khác đã đối sánh ở Bảng 5.38, như PhoBERT-large, XLM-
 |---------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------|------------------------------------------------------|
 | Tỉ lệ khía cạnh người viết sửa (author_correction_rate) | Số khía cạnh người viết đổi cực, bỏ hoặc thêm, chia cho số khía cạnh mô hình gán cho các đánh giá của người dùng trong lượt                        | Trung bình bốn lượt theo lịch đầu tiên sau khi triển khai | Cao hơn nền từ 5 điểm phần trăm ở hai lượt liên tiếp |
 | Tỉ lệ nhãn bị CSKH sửa (label_review_correction_rate)   | Số nhãn rà soát có trạng thái corrected chia cho số nhãn đã rà soát trong lượt                                                                     | Như trên                                                  | Như trên                                             |
-| Tỉ lệ nhãn dưới τ (below_tau_rate)                      | Số dòng aspect_sentiments có below_tau chia cho tổng số dòng của lượt                                                                              | 22,73% (tập kiểm định, τ = 0,80, Bảng 6.2)                | Ngoài khoảng 17,73% đến 27,73%                       |
+| Tỉ lệ nhãn dưới τ (below_tau_rate) | Số nhãn dưới τ chia cho tổng số nhãn dự đoán có đề cập | 57,84% trên tập kiểm thử nếu áp dụng τ = 0,95 | Lệch quá 5 điểm phần trăm so với nền của cùng ngưỡng |
 | PSI của phân phối dự đoán (prediction_psi)              | Với mỗi khía cạnh, PSI giữa phân phối bốn lớp (không đề cập, khen, chê, trung tính) của lượt và của mốc; lấy giá trị lớn nhất trong mười khía cạnh | Phân phối dự đoán của mô hình trên tập kiểm thử UIT-ViSFD | Lớn hơn 0,25; từ 0,10 đến 0,25 chỉ ghi nhận \[67\]   |
-| Tỉ lệ từ ngoài từ vựng (oov_rate)                       | Tỉ lệ từ, sau chuẩn hóa và tách từ, không có trong từ vựng của tập huấn luyện                                                                      | Đo trên tập kiểm thử UIT-ViSFD                            | Gấp 1,5 lần nền                                      |
-| Độ dài trung bình (mean_length)                         | Số âm tiết trung bình của một đánh giá trong lượt                                                                                                  | Đo trên tập huấn luyện                                    | Lệch quá 30% so với nền                              |
+| Tỉ lệ từ ngoài từ vựng (oov_rate)                       | Tỉ lệ từ, sau chuẩn hóa và tách từ, không có trong từ vựng của tập huấn luyện                                                                      | 2,59% trên tập kiểm thử UIT-ViSFD                            | Gấp 1,5 lần nền                                      |
+| Độ dài trung bình (mean_length)                         | Số âm tiết trung bình của một đánh giá trong lượt                                                                                                  | 36,78 âm tiết trên tập huấn luyện                                    | Lệch quá 30% so với nền                              |
 | Độ trễ P95 của phân tích tức thời (latency_p95_ms)      | Phân vị 95 của thời gian xử lý /analyze trong khoảng thời gian của lượt                                                                            | 121,5 ms (mục 7.3.1)                                      | Lớn hơn 150 ms (NF-03)                               |
 
 PSI được tính theo công thức PSI = Σ (aᵢ − eᵢ) · ln(aᵢ / eᵢ), trong đó aᵢ và eᵢ là tỉ lệ của lớp i ở lượt đang xét và ở mốc; lớp có tỉ lệ bằng 0 được thay bằng 0,0001 để tránh chia cho 0. Các mức 0,10 và 0,25 là quy ước thực hành, chưa gắn với một mức ý nghĩa thống kê \[67\], nên được xem là giá trị khởi điểm như các ngưỡng còn lại.
@@ -2980,7 +2988,7 @@ Test case được thiết kế cho mười chín chức năng của Giai đoạ
 
 5.4. Kết chương
 
-Chương này đã trình bày phân tích quy trình nghiệp vụ, mô hình use case và đặc tả hai mươi hai use case của Giai đoạn 1, gồm mười bốn use case ở mục 5.1.3 và tám use case của khu quản trị ở Phụ lục B; phụ lục này đặc tả thêm bảy use case của Giai đoạn 2. Công nghệ cho giao diện, backend, cơ sở dữ liệu và bộ tách từ được chọn bằng đối sánh theo tiêu chí rút ra từ yêu cầu. Đường ống chuẩn bị dữ liệu đã được xác định cụ thể và đo trên UIT-ViSFD: kiểm tra toàn vẹn nhãn, chuẩn hóa, từ điển teencode 43 mục lập từ tập huấn luyện, tách từ bằng VnCoreNLP và chuyển nhãn. Chu trình mua bán được bổ sung xuyên suốt: quy trình QT-06 (xử lý đơn hàng), năm use case UC24 đến UC28, thanh toán khi nhận hàng và thanh toán trực tuyến giả lập, ràng buộc chỉ người đã nhận hàng mới được đánh giá, và bước người viết xác nhận khía cạnh hệ thống nhận ra. Phần thiết kế gồm kiến trúc hai mức, sitemap, sáu lược đồ tuần tự, ba lược đồ lớp, lược đồ cơ sở dữ liệu ba phần, ba lược đồ trạng thái (đơn hàng, phiên bản mô hình cùng lượt chạy batch, đánh giá), đặc tả giao diện lập trình, thiết kế huấn luyện, lược đồ đánh giá và cơ chế theo dõi mô hình khi vận hành, nguyên tắc và danh sách hai mươi bảy màn hình, 66 test case. Công thức tính điểm khía cạnh được xác định cùng cách chọn tham số bằng kiểm định chéo. Giao diện đã được hiện thực thành ứng dụng web cho các màn hình Giai đoạn 1, cùng trang so sánh và hàng đợi sàng lọc của Giai đoạn 2.
+Chương này đã trình bày phân tích quy trình nghiệp vụ, mô hình use case và đặc tả hai mươi hai use case của Giai đoạn 1, gồm mười bốn use case ở mục 5.1.3 và tám use case của khu quản trị ở Phụ lục B; phụ lục này đặc tả thêm bảy use case của Giai đoạn 2. Công nghệ cho giao diện, backend, cơ sở dữ liệu và bộ tách từ được chọn bằng đối sánh theo tiêu chí rút ra từ yêu cầu. Đường ống chuẩn bị dữ liệu đã được xác định cụ thể và đo trên UIT-ViSFD: kiểm tra toàn vẹn nhãn, chuẩn hóa, từ điển teencode phục dựng 27 mục, tách từ bằng VnCoreNLP và chuyển nhãn. Chu trình mua bán được bổ sung xuyên suốt: quy trình QT-06 (xử lý đơn hàng), năm use case UC24 đến UC28, thanh toán khi nhận hàng và thanh toán trực tuyến giả lập, ràng buộc chỉ người đã nhận hàng mới được đánh giá, và bước người viết xác nhận khía cạnh hệ thống nhận ra. Phần thiết kế gồm kiến trúc hai mức, sitemap, sáu lược đồ tuần tự, ba lược đồ lớp, lược đồ cơ sở dữ liệu ba phần, ba lược đồ trạng thái (đơn hàng, phiên bản mô hình cùng lượt chạy batch, đánh giá), đặc tả giao diện lập trình, thiết kế huấn luyện, lược đồ đánh giá và cơ chế theo dõi mô hình khi vận hành, nguyên tắc và danh sách hai mươi bảy màn hình, 66 test case. Công thức tính điểm khía cạnh được xác định cùng cách chọn tham số bằng kiểm định chéo. Giao diện đã được hiện thực thành ứng dụng web cho các màn hình Giai đoạn 1, cùng trang so sánh và hàng đợi sàng lọc của Giai đoạn 2.
 
 Các phần thiết kế chi tiết còn lại gồm lược đồ cơ sở dữ liệu của khu quản trị, tham số và mã lỗi chi tiết của các điểm cuối ở Phụ lục C, và test case bổ sung sẽ được hoàn thiện trong quá trình thực hiện.
 
@@ -2992,43 +3000,60 @@ Chương này trình bày quá trình hiện thực mười chín chức năng c
 
 *\[CẦN BỔ SUNG\] Trình bày quá trình hiện thực từng chức năng: công nghệ sử dụng, các thành phần chính, khó khăn gặp phải và cách giải quyết. Kèm ảnh chụp màn hình kết quả.*
 
-**Hiện thực hai giải pháp.** Cấu hình cuối được chọn trên tập kiểm định theo macro F1 cảm xúc 30 cặp (mục 2.1.2). So với cấu hình khởi đầu ở Bảng 5.50 có hai thay đổi. GP-2 (PhoBERT-base-v2) huấn luyện tối đa 8 epoch thay vì 5 sau khi xem đường cong trên tập kiểm định, giữ trạng thái tốt nhất theo macro F1 cảm xúc 30 cặp; GP-2 dùng trọng số lớp nghịch đảo tần suất và có bước thay teencode. GP-1 (TF-IDF và hồi quy logistic) dùng hồi quy logistic với hệ số điều chuẩn 10, chọn trong (0,1; 1; 10) trên tập kiểm định (80,26% F1 khía cạnh, 51,74% macro F1 cảm xúc). Với mười khía cạnh, hai giải pháp lấy lớp có xác suất cao nhất đúng như thiết kế ở mục 5.3.6.
+**Chọn cấu hình trên tập kiểm định.** Với GP-1, TF-IDF kết hợp LinearSVC (C = 1, có thay teencode) đạt macro F1 cảm xúc 30 cặp là 44,98%. Hồi quy logistic tốt nhất đạt 44,42% với C = 10. Nhóm chọn LinearSVC cho các phép đo tiếp theo.
 
-Bảng 6.1 cho thấy macro F1 cảm xúc 30 cặp trên tập kiểm định của GP-2 qua tám epoch với ba hạt giống. Độ lệch giữa ba hạt giống giảm còn 0,41 điểm ở epoch 8. Hai trong ba hạt giống đạt giá trị cao nhất ở epoch cuối và giá trị trung bình vẫn tăng (63,93% ở epoch 7, 64,21% ở epoch 8), nên chưa thể kết luận mô hình đã đạt mức cao nhất; tăng số epoch và chọn điểm dừng trên tập kiểm định là bước tiếp theo.
+Với GP-2, nhóm thay đổi lần lượt từng tham số ở hạt giống 42. Khi dùng trọng số nghịch đảo tần suất, các tốc độ học 2 × 10⁻⁵, 3 × 10⁻⁵ và 5 × 10⁻⁵ cho macro F1 cảm xúc lần lượt là 60,75%, 62,40% và 63,89%. Ở tốc độ học 5 × 10⁻⁵, chặn trọng số tại 10 nâng điểm lên 65,24%, còn lấy căn bậc hai cho 63,13%. TN-8 mới có kết quả cho ba trong sáu phương án ở Bảng 5.51. Chưa có số liệu đối chiếu riêng các lớp hiếm giữa các phương án. Với trọng số chặn trần, tắt thay teencode làm điểm giảm từ 65,24% xuống 64,56%.
 
-***Bảng 6.1.** Macro F1 cảm xúc 30 cặp (%) của GP-2 trên tập kiểm định qua tám epoch*
+Cấu hình cuối dùng PhoBERT-base-v2, VnCoreNLP 1.2, AdamW với hệ số suy giảm trọng số 0,01, mỗi lô 16 bình luận và tối đa 160 token mỗi bình luận. Trên Tesla T4 (PyTorch 2.14.1+cu130, Transformers 4.48.3), tổng thời gian huấn luyện và đánh giá trên tập kiểm định của 12 epoch lần lượt là 1.015,34, 1.020,22 và 1.016,15 giây cho các hạt giống 42, 100 và 2026, chưa tính khởi tạo và lưu mô hình. GP-1 mất 1,85 giây để khớp TF-IDF và 11 bộ phân loại, chưa tính tách từ (Python 3.12.14, scikit-learn 1.8.0).
+
+**Chọn trạng thái mô hình.** Nhóm chạy đủ 12 epoch cho mỗi hạt giống và giữ trạng thái có macro F1 cảm xúc cao nhất trên tập kiểm định. Các hạt giống 42, 100 và 2026 lần lượt đạt đỉnh ở epoch 8, 11 và 10. Khi mở rộng phạm vi lựa chọn từ 8 lên 12 epoch, trung bình ba điểm tốt nhất tăng từ 64,24% lên 65,67%. Cột trung bình ở Bảng 6.1 tính tại cùng một epoch.
+
+***Bảng 6.1.** Macro F1 cảm xúc 30 cặp (%) của GP-2 và ViSoBERT trên tập kiểm định qua 12 epoch*
 
 | **Epoch** | **Hạt giống 42** | **Hạt giống 100** | **Hạt giống 2026** | **Trung bình** | **Độ lệch chuẩn** |
 |-----------|------------------|-------------------|--------------------|----------------|-------------------|
-| 1         | 39,87            | 38,53             | 38,80              | 39,07          | 0,71              |
-| 2         | 54,75            | 53,35             | 48,69              | 52,26          | 3,17              |
-| 3         | 58,92            | 59,25             | 56,04              | 58,07          | 1,77              |
-| 4         | 59,21            | 60,75             | 58,60              | 59,52          | 1,11              |
-| 5         | 61,91            | 62,97             | 61,63              | 62,17          | 0,71              |
-| 6         | 63,66            | 64,20             | 62,56              | 63,47          | 0,84              |
-| 7         | 64,41            | 64,36             | 63,01              | 63,93          | 0,79              |
-| 8         | 63,82            | 64,64             | 64,18              | 64,21          | 0,41              |
+| 1 | 40,58 | 40,93 | 37,11 | 39,54 | 2,11 |
+| 2 | 49,53 | 48,28 | 48,56 | 48,79 | 0,66 |
+| 3 | 58,06 | 53,40 | 53,08 | 54,85 | 2,79 |
+| 4 | 58,92 | 57,86 | 56,73 | 57,83 | 1,09 |
+| 5 | 61,12 | 60,84 | 60,38 | 60,78 | 0,37 |
+| 6 | 61,83 | 61,66 | 62,34 | 61,94 | 0,36 |
+| 7 | 62,99 | 64,01 | 62,03 | 63,01 | 0,99 |
+| 8 | 65,24 | 64,08 | 63,40 | 64,24 | 0,93 |
+| 9 | 63,20 | 64,70 | 63,45 | 63,78 | 0,81 |
+| 10 | 64,33 | 65,32 | 64,55 | 64,73 | 0,52 |
+| 11 | 63,83 | 67,23 | 63,18 | 64,75 | 2,18 |
+| 12 | 64,41 | 64,87 | 63,93 | 64,40 | 0,47 |
 
-**Hiệu chuẩn.** Phiên bản triển khai đầu tiên là trạng thái tốt nhất của hạt giống 42. Nhiệt độ học trên tập kiểm định là T = 0,5936 (trung bình ba hạt giống 0,6822). T nhỏ hơn 1 nghĩa là trước hiệu chuẩn mô hình thiếu tự tin, hiện tượng thường gặp khi dùng trọng số lớp; chia logit cho T làm phân bố xác suất sắc hơn. ECE (Expected Calibration Error - Sai số hiệu chuẩn kỳ vọng) tính trên xác suất của lớp được chọn ở toàn bộ 22.240 đầu ra softmax của tập kiểm thử (2.224 bình luận nhân mười khía cạnh), chia 15 ngăn, giảm từ 11,56% xuống 0,29%. Phần lớn các đầu ra này là lớp không đề cập, vốn dễ đoán, nên ECE gộp có thể thấp hơn mức sai lệch trên riêng các khía cạnh được nhắc. Ngưỡng cho nhãn Đánh giá khác chọn trên tập kiểm định là 0,39 (F1 56,15% trên tập kiểm định, 57,22% trên tập kiểm thử).
+**Hiệu chuẩn.** Với hạt giống 42, nhiệt độ T học trên tập kiểm định là 0,954403. Trên tập kiểm thử, sai số hiệu chuẩn kỳ vọng (ECE) giảm từ 1,54% xuống 1,16%. Ở hạt giống 100, ECE giảm từ 2,62% xuống 0,82%, còn ở hạt giống 2026, ECE tăng từ 1,56% lên 1,70%.
 
-**Ngưỡng rà soát τ.** Nhóm khảo sát trên 3.454 nhãn khía cạnh mà GP-2 dự đoán là có đề cập trong tập kiểm định, sau hiệu chuẩn. Với mỗi giá trị τ, Bảng 6.2 ghi độ chính xác của các nhãn có độ tin cậy từ τ trở lên và tỉ lệ nhãn có độ tin cậy dưới τ, tức bị gắn cờ below_tau. Nhóm chọn τ = 0,80: các nhãn giữ lại đúng 89,66% và 22,73% nhãn bị gắn cờ. Nhãn bị gắn cờ không được đếm vào thống kê sản phẩm (lược đồ phân tích theo batch, mục 5.3.3), nên τ càng cao thì càng nhiều khía cạnh rơi xuống dưới ngưỡng hiển thị n ≥ 8. So với τ = 0,85, mức đã chọn thấp hơn 1,26 điểm độ chính xác nhưng giữ lại thêm khoảng 5 điểm phần trăm số nhãn.
+**Ngưỡng rà soát τ.** Trên 3.641 nhãn dự đoán có đề cập của tập kiểm định (hạt giống 42), ngưỡng cũ 0,80 giữ lại 2.730 nhãn với độ chính xác 86,26%. Trong các mức đã thử, chỉ 0,95 đạt mục tiêu điều chỉnh là đúng ít nhất 90% số nhãn giữ lại. Mức này giữ 1.552 nhãn và chuyển 2.089 nhãn sang rà soát. Tỉ lệ gắn cờ là 57,37% trên tập kiểm định và 57,84% trên tập kiểm thử. Nhóm cần cân nhắc khối lượng rà soát trước khi áp dụng đề xuất 0,95.
 
-***Bảng 6.2.** Độ chính xác và tỉ lệ gắn cờ theo ngưỡng τ trên tập kiểm định (3.454 nhãn khía cạnh dự đoán)*
+***Bảng 6.2.** Độ chính xác và tỉ lệ gắn cờ theo ngưỡng τ trên tập kiểm định (3.641 nhãn khía cạnh dự đoán)*
 
 | **Ngưỡng τ** | **Độ chính xác của nhãn giữ lại (%)** | **Tỉ lệ nhãn gắn cờ dưới τ (%)** |
 |--------------|---------------------------------------|----------------------------------|
-| 0,50         | 83,58                                 | 4,28                             |
-| 0,55         | 84,64                                 | 6,86                             |
-| 0,60         | 85,75                                 | 9,58                             |
-| 0,65         | 86,98                                 | 12,59                            |
-| 0,70         | 87,71                                 | 15,40                            |
-| 0,75         | 88,51                                 | 18,59                            |
-| 0,80         | 89,66                                 | 22,73                            |
-| 0,85         | 90,92                                 | 27,65                            |
-| 0,90         | 92,38                                 | 36,57                            |
-| 0,95         | 93,84                                 | 54,86                            |
+| 0,50 | 79,60 | 4,28 |
+| 0,55 | 80,89 | 7,58 |
+| 0,60 | 81,84 | 10,33 |
+| 0,65 | 83,26 | 13,84 |
+| 0,70 | 84,25 | 16,84 |
+| 0,75 | 85,15 | 20,65 |
+| 0,80 | 86,26 | 25,02 |
+| 0,85 | 87,42 | 30,60 |
+| 0,90 | 89,55 | 40,87 |
+| 0,95 | 91,24 | 57,37 |
 
-*\[CẦN BỔ SUNG\] Tốc độ học đã chọn, kết quả các thử nghiệm bỏ bớt trên tập kiểm định (có và không thay teencode), kết quả TN-8 so sánh sáu cách xử lý mất cân bằng (macro F1 cảm xúc và F1 của các lớp hiếm), thời gian huấn luyện và cấu hình phần cứng khi huấn luyện.*
+**Đường cong học (TN-7).** Với hạt giống 42, nhóm dùng ba tập con lồng nhau và toàn bộ tập huấn luyện. Mỗi hàng ghi kết quả trên tập kiểm định tại epoch tốt nhất theo macro F1 cảm xúc.
+
+| Tỉ lệ huấn luyện | Số bình luận | Epoch | F1 khía cạnh (%) | F1 cảm xúc 30 cặp (%) |
+|---|---:|---:|---:|---:|
+| 25% | 1.946 | 12 | 80,02 | 54,26 |
+| 50% | 3.893 | 12 | 87,63 | 63,03 |
+| 75% | 5.840 | 12 | 87,60 | 65,26 |
+| 100% | 7.786 | 8 | 86,14 | 65,24 |
+
+Từ 50% lên 75%, macro F1 cảm xúc tăng 2,23 điểm phần trăm. Thêm 1.946 bình luận cuối gần như không làm thay đổi kết quả. Nhóm giữ mốc 780 đánh giá có phần người viết sửa để kích hoạt đánh giá lại trong QT-04. Hiệu quả của phản hồi thực tế cần đo riêng vì phân phối dữ liệu có thể khác UIT-ViSFD.
 
 6.2. Kiểm thử
 
@@ -3036,7 +3061,7 @@ Bảng 6.1 cho thấy macro F1 cảm xúc 30 cặp trên tập kiểm định c�
 
 6.3. Kết chương
 
-*\[CẦN BỔ SUNG\] Tổng kết những gì đã hiện thực và kiểm thử được, nêu các phần còn lại chuyển sang giai đoạn sau.*
+Nhóm đã chọn cấu hình cho hai giải pháp, đo tác động của bước thay teencode và hiệu chuẩn GP-2. Mức τ = 0,95 đạt mục tiêu về độ chính xác của nhãn giữ lại nhưng đưa hơn một nửa số nhãn dự đoán sang rà soát. Việc xác minh gói suy luận GP-2 và tổng hợp kết quả kiểm thử chức năng còn cần hoàn tất.
 
 CHƯƠNG 7 - ĐÁNH GIÁ HỆ THỐNG
 
@@ -3054,60 +3079,65 @@ CHƯƠNG 7 - ĐÁNH GIÁ HỆ THỐNG
 
 7.3.1. Đối sánh hai giải pháp
 
-Thí nghiệm trả lời vấn đề nghiên cứu VĐ-2 (so sánh các giải pháp). GP-1 (TF-IDF và hồi quy logistic), GP-2 (PhoBERT-base-v2) và mô hình đối chứng ViSoBERT được đánh giá trên tập kiểm thử của phân chia chuẩn, với các thước đo định nghĩa ở mục 2.1.2. Hai mô hình học sâu chạy với ba hạt giống (42, 100, 2026); với cấu hình đã chốt trên tập kiểm định, mỗi hạt giống chạy tập kiểm thử một lần, và kết quả ghi dạng trung bình ± độ lệch chuẩn. Thời gian suy luận đo tuần tự từng bình luận trên 500 bình luận của tập kiểm thử, dùng CPU Intel Xeon 2,00 GHz với 2 luồng, tính cả bước thay teencode và tách từ VnCoreNLP.
+Để trả lời VĐ-2, nhóm đánh giá trên 2.224 bình luận kiểm thử theo mục 2.1.2. Bảng 7.1 ghi macro F1 (%). Hai mô hình học sâu được báo cáo theo trung bình ± độ lệch chuẩn mẫu của ba hạt giống 42, 100, 2026. Dòng riêng của GP-2 ở hạt giống 42 là cấu hình dự kiến triển khai. Cột 11 nhãn tính thêm Đánh giá khác. F1 có điều kiện chỉ xét các khía cạnh có trong nhãn gốc và vẫn tính là bỏ sót khi mô hình dự đoán vắng.
 
 ***Bảng 7.1.** Đối sánh kết quả hai giải pháp, mô hình đối chứng và các mốc đã công bố*
 
-| **Giải pháp**                                  | **Macro F1 khía cạnh**                                     | **Macro F1 cảm xúc**                                 | **Thời gian suy luận (ms/bình luận)** |
-|------------------------------------------------|------------------------------------------------------------|------------------------------------------------------|---------------------------------------|
-| GP-1 - TF-IDF và hồi quy logistic              | 80,59%                                                     | 54,40% (30 cặp); 71,88% (có điều kiện)               | 5,08 ± 0,59 (P95: 6,05)               |
-| GP-2 - PhoBERT-base-v2                         | 88,89 ± 0,50%; 86,41% khi gồm Đánh giá khác (hạt giống 42) | 66,40 ± 0,66% (30 cặp); 80,53 ± 0,65% (có điều kiện) | 82,23 ± 19,02 (P95: 121,50)           |
-| ViSoBERT - đối chứng                           | 84,09 ± 0,53%                                              | 74,76 ± 0,68% (có điều kiện)                         | \-                                    |
-| SA2SL (đã công bố) \[4\]                       | 84,48% (gồm Đánh giá khác)                                 | 63,06% (cách tính không nêu rõ)                      | \-                                    |
-| Le và cộng sự (đã công bố) \[5\]               | 86,03%                                                     | 78,76% (cách tính không nêu rõ)                      | \-                                    |
-| Thin và Nguyen, PhoBERT (đã công bố) \[40\]    | \-                                                         | 74,44%                                               | \-                                    |
-| Thin và Nguyen, viT5-large (đã công bố) \[40\] | \-                                                         | 81,10%                                               | \-                                    |
+| Mô hình | Khía cạnh (10) | Khía cạnh (11) | Cảm xúc (30 cặp) | Cảm xúc có điều kiện |
+|---|---:|---:|---:|---:|
+| GP-1 (LinearSVC), 42 | 73,72 | 70,64 | 46,06 | 67,03 |
+| GP-2 (PhoBERT-base-v2), 42 | 86,70 | 83,23 | 67,54 | 82,19 |
+| GP-2, ba hạt giống | 87,62 ± 0,80 | 84,42 ± 1,06 | 68,23 ± 1,16 | 82,16 ± 0,19 |
+| ViSoBERT, ba hạt giống | 87,68 ± 0,96 | 84,34 ± 0,96 | 66,19 ± 1,09 | 81,31 ± 0,22 |
 
-**GP-2 so với GP-1.** GP-2 cao hơn GP-1 8,30 điểm ở F1 khía cạnh, 12,00 điểm ở macro F1 cảm xúc 30 cặp và 8,65 điểm ở F1 cảm xúc có điều kiện. Đổi lại, thời gian suy luận trung bình tăng từ 5,08 ms lên 82,23 ms cho mỗi bình luận.
+Các mốc đã công bố được trình bày riêng vì cách tính F1 cảm xúc có thể khác nhau.
 
-**GP-2 so với ViSoBERT.** Với cùng đầu ra và cùng ba hạt giống, PhoBERT-base-v2 cao hơn 4,80 điểm ở F1 khía cạnh và 5,77 điểm ở F1 cảm xúc có điều kiện. Một cách giải thích có thể, chưa được kiểm chứng bằng thí nghiệm riêng, là PhoBERT-base-v2 được tiền huấn luyện trên lượng văn bản lớn hơn nhiều (Bảng 5.38) với đầu vào đã tách từ như ở đường ống của đề tài.
+| Công trình | F1 khía cạnh (%) | F1 cảm xúc (%) |
+|---|---:|---:|
+| SA2SL [4] | 84,48 (11 nhãn) | 63,06 |
+| Le và cộng sự [5] | 86,03 | 78,76 |
+| Thin và Nguyen [40], PhoBERT | — | 74,44 |
+| Thin và Nguyen [40], viT5-large | — | 81,10 |
 
-**Đối chiếu với kết quả đã công bố.** Tính trên mười một nhãn như bài báo gốc \[4\], F1 khía cạnh của GP-2 là 86,41% (hạt giống 42), so với 84,48% của \[4\]. Với F1 cảm xúc, \[4\] và \[5\] không nêu cách tính cụ thể nên nhóm không kết luận về chênh lệch: macro F1 30 cặp của GP-2 (66,40%) thấp hơn 78,76% của \[5\], còn F1 có điều kiện (80,53%) cao hơn, và không xác định được số đã công bố tương ứng với cách tính nào.
+**GP-2 so với GP-1.** Ở hạt giống 42, nhóm lấy mẫu bootstrap ghép cặp theo bình luận 1.000 lần có hoàn lại. Chênh lệch trung bình GP-2 trừ GP-1 là 12,95 điểm phần trăm về nhận diện khía cạnh (khoảng tin cậy 95% từ 10,62 đến 15,09) và 21,38 điểm về cảm xúc 30 cặp (từ 19,08 đến 23,67). Cả hai khoảng đều nằm trên 0.
 
-**Mức đáp ứng yêu cầu.** Với NF-01 (độ chính xác của mô hình), F1 khía cạnh 88,89% đạt ngưỡng 80%, còn macro F1 cảm xúc 30 cặp 66,40 ± 0,66% chưa đạt ngưỡng 70% (Bảng 8.1). Với NF-03 (độ trễ phân tích tức thời), thời gian suy luận P95 của GP-2 là 121,50 ms, dưới ngưỡng 150 ms. Phép đo này chưa gồm thời gian truyền qua giao diện lập trình, nên phần dư khoảng 28 ms cần được kiểm lại khi đo đầu cuối trên máy chủ triển khai (chỉ số latency_p95_ms, Bảng 5.55).
+**GP-2 so với ViSoBERT.** Trung bình ba hạt giống, GP-2 thấp hơn 0,06 điểm phần trăm về nhận diện và cao hơn 2,04 điểm về cảm xúc. Khi lấy mẫu lại ở hạt giống 42, khoảng tin cậy 95% của chênh lệch lần lượt là [−3,04; 0,19] và [−0,95; 2,99]. Cả hai khoảng đều chứa 0. Phép kiểm này chỉ phản ánh biến thiên do lấy mẫu bình luận ở một hạt giống.
 
-Bảng 7.2 cho F1 nhận diện từng khía cạnh trên tập kiểm thử của GP-1 và GP-2 (hạt giống 42).
+**Đối chiếu với công trình đã công bố.** Trên 11 nhãn, GP-2 đạt trung bình 84,42%, gần mức 84,48% của SA2SL [4]. Do [4] và [5] chưa nêu đủ chi tiết về cách tính F1 cảm xúc, nhóm không xếp hạng trực tiếp các mô hình theo chỉ số này.
 
-***Bảng 7.2.** F1 nhận diện từng khía cạnh trên tập kiểm thử*
+**Thời gian suy luận.** Qua 30 lượt đo trên Intel Xeon Platinum 8573C, GP-1 có trung vị 352,44 ms và phân vị 95 là 461,23 ms mỗi bình luận. Phép đo khởi động Java để tách từ cho từng bình luận, dùng bộ phân loại đã nạp và kết thúc trước hiệu chuẩn. Gói triển khai còn thiếu tệp trọng số `phobert_5e-05_capped_10.0_tc1_seed42_12ep_best.pt`, nên chưa có phép đo CPU tương ứng cho GP-2.
 
-| **Khía cạnh**             | **Số bình luận trong tập kiểm thử** | **GP-1 (%)** | **GP-2 (%)** | **Chênh lệch (điểm)** |
-|---------------------------|-------------------------------------|--------------|--------------|-----------------------|
-| Pin                       | 1.014                               | 94,32        | 96,66        | +2,34                 |
-| Camera                    | 588                                 | 91,75        | 95,91        | +4,16                 |
-| Giá cả                    | 569                                 | 85,79        | 92,97        | +7,18                 |
-| Hiệu năng                 | 1.172                               | 86,64        | 90,97        | +4,33                 |
-| Đánh giá chung            | 1.381                               | 81,80        | 90,18        | +8,38                 |
-| Thiết kế                  | 398                                 | 77,90        | 89,43        | +11,53                |
-| Tính năng                 | 711                                 | 83,59        | 89,43        | +5,84                 |
-| Màn hình                  | 269                                 | 75,28        | 86,83        | +11,55                |
-| Dịch vụ & Phụ kiện        | 593                                 | 80,14        | 85,95        | +5,81                 |
-| Lưu trữ                   | 27                                  | 48,65        | 75,00        | +26,35                |
-| Trung bình mười khía cạnh | \-                                  | 80,59        | 89,33        | +8,74                 |
-| Đánh giá khác (nhị phân)  | 513                                 | \-           | 57,22        | \-                    |
-| Trung bình mười một nhãn  | \-                                  | \-           | 86,41        | \-                    |
+Bảng 7.2 dùng hạt giống 42. P, R và F1 đo khả năng phát hiện khía cạnh. Acc là tỉ lệ phân loại đúng cả trạng thái vắng hoặc một trong ba cực. Riêng Đánh giá khác dùng hai lớp. N là số bình luận có nhãn gốc tương ứng. Các chỉ số tính theo phần trăm.
 
-Lưu trữ chỉ có 27 bình luận trong tập kiểm thử (1,21%). Chênh lệch 26,35 điểm giữa hai giải pháp ở khía cạnh này lớn nhưng không ổn định: với cỡ mẫu này, vài dự đoán đúng hay sai đã làm F1 đổi nhiều điểm phần trăm.
+***Bảng 7.2.** Kết quả theo từng khía cạnh trên tập kiểm thử*
 
-*\[CẦN BỔ SUNG\] Precision, recall và accuracy theo khía cạnh, tỉ lệ bình luận đúng hoàn toàn của GP-1 và GP-2 (Bảng 5.52), tính từ tệp dự đoán trên tập kiểm thử.*
+| Khía cạnh | N | P GP-1 | R GP-1 | F1 GP-1 | Acc GP-1 | P GP-2 | R GP-2 | F1 GP-2 | Acc GP-2 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Hiệu năng | 1172 | 90,16 | 80,55 | 85,08 | 79,59 | 89,77 | 91,30 | 90,52 | 85,21 |
+| Pin | 1014 | 96,12 | 87,87 | 91,81 | 86,96 | 94,70 | 98,72 | 96,67 | 92,27 |
+| Camera | 588 | 95,57 | 80,78 | 87,56 | 90,51 | 92,37 | 98,81 | 95,48 | 95,28 |
+| Màn hình | 269 | 89,31 | 52,79 | 66,36 | 92,72 | 63,61 | 95,54 | 76,37 | 92,18 |
+| Giá cả | 569 | 91,63 | 69,24 | 78,88 | 87,37 | 86,14 | 97,19 | 91,33 | 90,69 |
+| Thiết kế | 398 | 93,42 | 57,04 | 70,83 | 90,74 | 84,69 | 91,71 | 88,06 | 94,06 |
+| Tính năng | 711 | 91,33 | 74,12 | 81,83 | 86,15 | 82,39 | 92,12 | 86,99 | 88,26 |
+| Dịch vụ và phụ kiện | 593 | 91,56 | 62,23 | 74,10 | 86,92 | 71,32 | 94,77 | 81,39 | 86,51 |
+| Lưu trữ | 27 | 75,00 | 11,11 | 19,35 | 98,83 | 73,08 | 70,37 | 71,70 | 99,15 |
+| Đánh giá chung | 1381 | 82,85 | 80,09 | 81,44 | 74,37 | 86,73 | 90,37 | 88,51 | 82,55 |
+| Đánh giá khác | 513 | 56,88 | 30,60 | 39,80 | 78,64 | 62,20 | 39,77 | 48,51 | 80,53 |
+| Trung bình 10 khía cạnh | — | 89,69 | 65,58 | 73,72 | 87,41 | 82,48 | 92,09 | 86,70 | 90,62 |
 
-**Bình luận có teencode.** Tập kiểm thử được chia thành hai tập con theo việc bình luận có chứa từ thuộc từ điển teencode 43 mục hay không. Kết quả của GP-2 (hạt giống 42) ở Bảng 7.3 gần như nhau trên hai tập con, tức các từ teencode đã có trong từ điển không làm giảm chất lượng khi có bước thay teencode. Phép đo này chưa trả lời trường hợp teencode ngoài từ điển, và ViSoBERT chưa được đo trên hai tập con này (Bảng 8.1).
+GP-1 chỉ nhận ra 3 trong 27 bình luận nhắc Lưu trữ dù accuracy đạt 98,83%. GP-2 nhận ra 19 bình luận. Số mẫu nhỏ khiến F1 của khía cạnh này dễ thay đổi qua từng dự đoán.
 
-***Bảng 7.3.** Kết quả của GP-2 trên hai tập con có và không có teencode*
+Trên 30 cặp khía cạnh và cực, macro precision và macro recall lần lượt là 63,00% và 40,96% với GP-1, 63,97% và 73,86% với GP-2. Số bình luận đúng đồng thời cả mười khía cạnh tăng từ 660/2.224 (29,68%) lên 969/2.224 (43,57%).
 
-| **Tập con của tập kiểm thử**       | **Số bình luận** | **F1 khía cạnh (%)** | **Macro F1 cảm xúc 30 cặp (%)** |
-|------------------------------------|------------------|----------------------|---------------------------------|
-| Có từ thuộc từ điển teencode       | 1.123 (50,49%)   | 89,41                | 67,48                           |
-| Không có từ thuộc từ điển teencode | 1.101 (49,51%)   | 89,09                | 66,77                           |
+**Bình luận có teencode.** Nhóm dùng cùng danh sách bình luận cho cả hai mô hình và lấy trung bình ba hạt giống. Trên tập con có từ thuộc từ điển phục dựng 27 mục, GP-2 cao hơn ViSoBERT 2,28 điểm phần trăm về cảm xúc. Hai tập con khác nhau về nội dung nên không thể quy toàn bộ chênh lệch cho bước thay teencode. Thí nghiệm bật và tắt ở mục 6.1 đo trực tiếp tác động của bước này.
+
+***Bảng 7.3.** Kết quả của GP-2 và ViSoBERT trên hai tập con có và không có teencode*
+
+| Từ thuộc từ điển | Số bình luận | GP-2 khía cạnh (%) | GP-2 cảm xúc (%) | ViSoBERT khía cạnh (%) | ViSoBERT cảm xúc (%) |
+|---|---:|---:|---:|---:|---:|
+| Có | 1.082 | 87,26 | 67,04 | 86,78 | 64,76 |
+| Không | 1.142 | 87,67 | 67,67 | 88,42 | 66,30 |
 
 7.3.2. Thí nghiệm về lượng thông tin bị che giấu bởi số sao
 
@@ -3150,6 +3180,8 @@ Thí nghiệm thực hiện ở mức bình luận trên dữ liệu gốc, khô
 ***Hình 7.1. Tỉ lệ chê trên số lượt nhắc theo mức sao và khía cạnh (UIT-ViSFD, nhãn gốc)***
 
 Hai bình luận 4 sao trong tập kiểm định minh họa điều này. Bình luận “Tui dung đc mấy ngày thấy cũng OK .chụp hình ko đep lấy đc cái là pin trâu choi game OK rồi” được gán Pin khen, Camera chê; bình luận “Máy chụp hình đẹp. Mỗi dung lượng pin k thích sài rất nhanh hết pin. 6h sáng sạc pin. Sài mới 15h đã còn 20% pin. Trong khi máy k sài liên tục” được gán Camera khen, Pin chê. Theo số sao, hai bình luận như nhau; với người mua quan tâm đến pin, hai bình luận nói điều ngược nhau.
+
+**So sánh từng cặp bình luận cùng số sao.** Khi gộp ba phân tập, có 5.662.650 trong 18.186.291 cặp bình luận cùng mức sao (31,14%) khác cực ở ít nhất một khía cạnh mà cả hai cùng nhắc. Mỗi cặp chỉ được đếm một lần. Mẫu số bao gồm cả các cặp không có khía cạnh chung.
 
 **Kết luận cho VĐ-1.** Số sao giữ được hướng chung của bình luận nhưng che giấu phần lớn thông tin theo khía cạnh, rõ nhất ở mức 3 và 4 sao và ở các khía cạnh cụ thể như Pin, Camera, Giá cả, Thiết kế. Kết quả này là cơ sở để hệ thống hiển thị và xếp hạng theo từng khía cạnh thay vì chỉ theo số sao.
 
@@ -3226,29 +3258,42 @@ Phân tích lỗi dùng bộ kiểm thử theo tình huống ở Bảng 5.53 cho
 
 ***Bảng 7.8.** Kết quả trên bộ kiểm thử theo tình huống*
 
-| **Tình huống (Bảng 5.53)**        | **Số câu** | **Tỉ lệ đúng GP-1 (%)** | **Tỉ lệ đúng GP-2 (%)** | **Ví dụ dự đoán sai** |
-|-----------------------------------|------------|-------------------------|-------------------------|-----------------------|
-| TH-01 Phủ định                    |            |                         |                         |                       |
-| TH-02 Mỉa mai                     |            |                         |                         |                       |
-| TH-03 Khen chê lẫn lộn            |            |                         |                         |                       |
-| TH-04 So sánh với máy khác        |            |                         |                         |                       |
-| TH-05 Câu hỏi xin hỗ trợ          |            |                         |                         |                       |
-| TH-06 Teencode ngoài từ điển      |            |                         |                         |                       |
-| TH-07 Đổi tên máy, tên hãng       |            |                         |                         |                       |
-| TH-08 Thêm câu không nói về máy   |            |                         |                         |                       |
-| TH-09 Tăng mức độ                 |            |                         |                         |                       |
-| TH-10 Bình luận dài hơn 160 token |            |                         |                         |                       |
-| TH-11 Khía cạnh hiếm              |            |                         |                         |                       |
+| Tình huống | Số câu | F1 khía cạnh GP-1 (%) | F1 khía cạnh GP-2 (%) | F1 cảm xúc GP-1 (%) | F1 cảm xúc GP-2 (%) |
+|---|---:|---:|---:|---:|---:|
+| TH-10, dài hơn 160 token | 3 | 64,33 | 78,00 | 16,67 | 30,00 |
+| TH-11, có nhắc Lưu trữ | 27 | 78,57 | 81,36 | 42,90 | 55,63 |
 
-*\[CẦN BỔ SUNG\] Điền Bảng 7.8 với GP-1 và GP-2 (cấu hình cuối, hạt giống 42). Với các tình huống INV và DIR, tỉ lệ đúng là tỉ lệ cặp câu thỏa kỳ vọng. Báo thêm tỉ lệ của từng tình huống trong số dự đoán sai trên tập kiểm thử; với hai tình huống có tỉ lệ đúng thấp nhất, nêu hai đến ba ví dụ và một cách giải thích có thể.*
+Bảng 7.8 dùng toàn bộ bình luận thỏa điều kiện trên tập kiểm thử, hạt giống 42 và tập nhãn cố định gồm mười khía cạnh, 30 cặp cảm xúc. TH-10 chỉ có ba câu vượt 160 token trước khi cắt nên kết quả có độ bất định cao. TH-11 đo trên tất cả khía cạnh trong 27 câu, còn dòng Lưu trữ của Bảng 7.2 đo riêng khả năng nhận diện Lưu trữ trên cả tập kiểm thử.
+
+**Phân loại lỗi theo đầu ra.** Mỗi lỗi tương ứng với một khía cạnh của một bình luận. Một bình luận có thể có nhiều lỗi.
+
+| Dạng lỗi | GP-1 | GP-2 |
+|---|---:|---:|
+| Gán thêm khía cạnh vắng trong nhãn gốc | 544 | 1.092 |
+| Bỏ sót khía cạnh có trong nhãn gốc | 1.644 | 411 |
+| Nhận ra khía cạnh nhưng sai cực | 611 | 584 |
+| Tổng trên mười khía cạnh | 2.799 | 2.087 |
+
+GP-2 giảm 1.233 lượt bỏ sót nhưng tăng 548 lượt gán thừa. Điều này giải thích vì sao recall tăng mạnh trong khi precision nhận diện giảm (Bảng 7.2). Riêng Màn hình, GP-2 đạt recall 95,54% nhưng precision chỉ 63,61%, cho thấy cần kiểm tra các trường hợp mô hình suy ra Màn hình khi người viết không nhắc tới.
+
+**Giới hạn phân tích.** Danh sách 2.087 lỗi GP-2 khớp với dự đoán theo từng bình luận và khía cạnh, không gồm 433 lỗi nhị phân Đánh giá khác. Các trường phân nhóm tình huống còn trống. TH-01 đến TH-09 đã có câu dự thảo và hai phiếu gán nhãn độc lập nhưng chưa có kết quả đồng thuận. Vì vậy chưa thể báo cáo tỉ lệ đúng theo tình huống hoặc tỉ trọng lỗi do phủ định, mỉa mai và khen chê lẫn lộn.
 
 7.4. Đối chiếu với các yêu cầu đã đặt ra
 
-*\[CẦN BỔ SUNG\] Lập bảng đối chiếu từng yêu cầu chức năng ở Bảng 4.6 và phi chức năng ở Bảng 4.7 với mức độ đáp ứng thực tế và bằng chứng kiểm thử tương ứng.*
+**NF-01 – Độ chính xác của mô hình.** Theo Bảng 4.7, mô hình phải đạt đồng thời hai ngưỡng. Bảng 7.1 cho thấy GP-2 mới đạt yêu cầu nhận diện khía cạnh.
+
+| Chỉ số | Ngưỡng | Trung bình ba hạt giống | Hạt giống 42 | Kết quả |
+|---|---:|---:|---:|---|
+| Macro F1 trên 10 khía cạnh | ≥ 80% | 87,62% | 86,70% | Đạt |
+| Macro F1 cảm xúc trên 30 cặp | ≥ 70% | 68,23% | 67,54% | Chưa đạt |
+
+Mức thiếu hụt về cảm xúc là 1,77 điểm phần trăm theo trung bình và 2,46 điểm ở hạt giống 42. F1 có điều kiện chỉ là chỉ số phụ.
+
+*\[CẦN BỔ SUNG\] Đối chiếu các yêu cầu chức năng và NF-02 đến NF-07 với kết quả kiểm thử tương ứng.*
 
 7.5. Kết chương
 
-*\[CẦN BỔ SUNG\] Tổng kết kết quả đánh giá, nêu các điểm đạt và chưa đạt so với ngưỡng đã đặt ra.*
+GP-2 nhận diện được nhiều khía cạnh hơn GP-1 nhưng vẫn chưa đạt NF-01. Trên tám dòng máy có dữ liệu thật, hệ số Kendall τ giữa xếp hạng theo tiêu chí và xếp hạng theo sao dao động từ 0,14 đến 0,62. Kết quả cho thấy lựa chọn tiêu chí có thể thay đổi thứ tự gợi ý. Mức hữu ích với người mua cần được đánh giá trực tiếp.
 
 CHƯƠNG 8 - TỔNG KẾT
 
@@ -3256,7 +3301,7 @@ CHƯƠNG 8 - TỔNG KẾT
 
 **Phạm vi yêu cầu.** Đề tài đã xác định hai mươi bảy yêu cầu chức năng (Bảng 4.6), bảy yêu cầu phi chức năng (Bảng 4.7) và chín yêu cầu dữ liệu vận hành (Bảng 4.8). Giai đoạn 1 hiện thực mười chín chức năng: duyệt và tìm kiếm sản phẩm, biểu đồ và đánh giá theo khía cạnh, gợi ý theo khía cạnh (C1 đến C4); viết đánh giá sau mua (C6); giỏ hàng, đặt hàng, thanh toán và theo dõi đơn (C8 đến C11); phân tích khía cạnh và phân tích tức thời (A1, A2); bảng điều khiển và tra cứu đánh giá (B1, B2); quản lý danh mục, xử lý đơn và tồn kho (B6 đến B8); tài khoản, theo dõi mô hình và chạy lại phân tích theo batch (S1, S2, S5).
 
-*\[CẦN BỔ SUNG\] Tổng kết những gì đã hoàn thành trong Giai đoạn 1, đối chiếu với các mục tiêu đặt ra ở mục 1.2.*
+Nhóm đã kết nối bài toán phân tích đánh giá với việc tính điểm và xếp hạng điện thoại theo tiêu chí người mua chọn. Kiểm định chéo cho thấy làm mịn với C = 8 giảm sai số ước lượng tỉ lệ khen từ 26,8 xuống 21,1 điểm phần trăm. Việc đưa kết quả phân tích vào thống kê sản phẩm còn phụ thuộc vào chất lượng dự đoán cảm xúc và khả năng rà soát nhãn có độ tin cậy thấp (mục 6.1 và 7.4).
 
 8.2. Hướng phát triển
 
@@ -3281,14 +3326,14 @@ Các hạn chế hiện tại của đề tài và hướng khắc phục tươn
 | Chưa phân biệt được loại lỗi của sản phẩm, như lỗi sản xuất, hỏng trong khi dùng hay tuổi thọ ngắn                                                  | Bộ phân loại loại vấn đề theo tám chiều chất lượng của Garvin \[37\], cần bộ dữ liệu gán nhãn riêng                                                                                 |
 | Chưa theo dõi được biến động theo thời gian của từng sản phẩm                                                                                       | Biểu đồ kiểm soát tỉ lệ (p-chart) \[39\] khi có dữ liệu đánh giá gắn với sản phẩm và thời gian                                                                                      |
 | Cả hai điểm duyệt trong QT-04 do cùng một vai trò thực hiện                                                                                         | Tách thành hai vai trò theo nguyên tắc phân tách nhiệm vụ: người thay đổi mô hình không đồng thời là người cho phép công bố kết quả                                                 |
-| Chưa thử nghiệm mô hình chuyên cho văn bản mạng xã hội tiếng Việt                                                                                   | Thử ViSoBERT \[41\], mô hình vượt PhoBERT trên năm tác vụ văn bản mạng xã hội, sau khi kiểm tra điều kiện sử dụng                                                                   |
+| Chưa tách riêng teencode ngoài từ điển trong so sánh với ViSoBERT | Gán nhãn tập con chứa biến thể mới và đánh giá hai mô hình trên cùng các câu |
 | Chưa tối ưu cho công cụ tìm kiếm, vì danh mục là dữ liệu mô phỏng và hệ thống không công khai                                                       | Kết xuất phía máy chủ cho trang danh mục và chi tiết sản phẩm, ví dụ bằng Next.js, khi triển khai thật                                                                              |
 | Thanh toán trực tuyến chỉ được giả lập; tiền của đơn đã thanh toán rồi bị hủy được hoàn ngoài hệ thống, nhân viên chỉ đánh dấu đã hoàn tiền         | Thêm một cài đặt PaymentProvider kết nối cổng thanh toán thật, kèm kiểm tra chữ ký của thông báo kết quả từ cổng và hoàn tiền tự động                                               |
 | Đơn chờ thanh toán bị bỏ dở vẫn giữ tồn kho cho tới khi người mua tự hủy                                                                            | Tác vụ định kỳ tự hủy đơn chờ thanh toán quá thời hạn và hoàn tồn kho                                                                                                               |
 | Chưa kết nối đơn vị vận chuyển; trạng thái giao hàng do nhân viên cập nhật tay                                                                      | Kết nối giao diện lập trình của đơn vị vận chuyển để cập nhật trạng thái tự động                                                                                                    |
 | Chưa kiểm chứng lựa chọn mô hình đơn ngữ bằng chính đường ống của nhóm                                                                              | Hiện thực thêm giải pháp dùng encoder đa ngữ XLM-R \[42\] làm đối chứng, vì trên UIT-ViSFD PhoBERT và XLM-R chỉ chênh 0,26 điểm theo kết quả đã công bố \[40\]                      |
-| Macro F1 cảm xúc trên 30 cặp khía cạnh#cực của GP-2 đạt 66,40%, chưa đạt ngưỡng 70% của NF-01                                                       | Tăng số epoch và chọn điểm dừng trên tập kiểm định vì đường kiểm định còn tăng ở epoch 8 (Bảng 6.1); thử các dạng trọng số lớp còn lại; phân tích F1 từng cặp để tìm các cặp yếu    |
-| Từ điển teencode đóng băng ở 43 mục theo tập huấn luyện (mục 5.2.7), chưa phủ các biến thể mới; mỗi lần đổi từ điển phải huấn luyện và đánh giá lại | Cập nhật từ điển định kỳ từ dữ liệu rà soát nhãn (QT-04) kèm huấn luyện lại; đo ViSoBERT trên các bình luận có teencode ngoài từ điển, nếu tốt hơn thì cân nhắc kết hợp hai mô hình |
+| Macro F1 cảm xúc 30 cặp của GP-2 đạt 68,23%, dưới ngưỡng 70% của NF-01 | Hoàn tất TN-8, đo F1 từng cặp hiếm và kiểm tra các trường hợp gán thừa khía cạnh |
+| Từ điển teencode đóng băng ở 27 mục theo tập huấn luyện (mục 5.2.7), chưa phủ các biến thể mới; mỗi lần đổi từ điển phải huấn luyện và đánh giá lại | Cập nhật từ điển định kỳ từ dữ liệu rà soát nhãn (QT-04) kèm huấn luyện lại; đo ViSoBERT trên các bình luận có teencode ngoài từ điển, nếu tốt hơn thì cân nhắc kết hợp hai mô hình |
 | Giao diện đã có menu theo ngành hàng, nhưng hệ thống chỉ có một ngành hàng; mười khía cạnh và mô hình chỉ áp dụng cho điện thoại                    | Thêm bảng categories và cột products.category_id; mỗi ngành hàng có bộ khía cạnh và mô hình riêng                                                                                   |
 | Danh sách sản phẩm đã lưu và danh sách so sánh chỉ nằm trên trình duyệt, mất khi đổi máy hoặc xóa dữ liệu trình duyệt                               | Đồng bộ sản phẩm đã lưu theo tài khoản, kèm xin sự đồng ý như với tiêu chí ưu tiên (S4)                                                                                             |
 | Cột feedback_target chỉ lưu một đối tượng, trong khi một bình luận có thể nói về nhiều đối tượng cùng lúc, ví dụ sản phẩm và giao hàng              | Đổi thành bảng phụ nhiều dòng cho mỗi đánh giá trước khi hiện thực A3, và cho UC-A3 luồng 2b chọn nhiều đối tượng                                                                   |
@@ -4538,4 +4583,4 @@ Phụ lục này liệt kê kho mã nguồn của hệ thống và vị trí c�
 | Thí nghiệm số sao che giấu thông tin                                           | 7.3.2                           | docs/research/thi_nghiem/tn_so_sao.py; common.py; ket_qua/tn_so_sao.json                                                                                          |
 | Thí nghiệm xác định tham số làm mịn C                                          | 7.3.3                           | docs/research/nhom_a/estimate_C.py; C_result.json; ve_hinh_chon_C.py                                                                                              |
 | Thí nghiệm xếp hạng theo khía cạnh                                             | 7.3.4                           | docs/research/thi_nghiem/tn_xep_hang.py; ket_qua/tn_xep_hang.json                                                                                                 |
-| Mã huấn luyện GP-1, GP-2, tệp dự đoán trên tập kiểm thử, nhật ký thí nghiệm    | 6.1, 7.3.1, 7.3.5               | \[CẦN BỔ SUNG\]                                                                                                                                                   |
+| Kết quả huấn luyện và dự đoán | 6.1, 7.3.1, 7.3.2, 7.3.5 | `Ket_qua_AI_v4109.zip` → `ket_qua_AI_2026-12-01/` gồm `nhat_ky/`, `predictions/`, `test_results.csv`, `bootstrap_ci.csv`, `TN6_phieu/`, `star_profiles.csv` và `model_release/`. Chưa có đủ mã huấn luyện và trọng số GP-2. |

@@ -1,0 +1,5 @@
+{
+  "temperature_multiclass": 0.4244646730246451,
+  "temperature_others": 0.44320441571591107,
+  "method": "Températures scalaires apprises sur marges Dev après sélection. Égalité des décisions vérifiée sur Dev et Test."
+}

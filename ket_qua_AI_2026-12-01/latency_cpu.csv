@@ -1,0 +1,2 @@
+model,n_runs,median_ms,p95_ms,cpu,threads,includes_segmenter,method
+GP-1,30,352.44,461.23,INTEL(R) XEON(R) PLATINUM 8573C,BLAS=1; JVM default,True,"warm classifier, Java process per comment as in delivered wrapper, batch=1, scores before calibration"

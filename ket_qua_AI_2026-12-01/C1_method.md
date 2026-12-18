@@ -1,0 +1,1 @@
+Gộp ba phân tập, xét toàn bộ 18,186,291 cặp bình luận khác nhau có cùng mức sao. Có 5,662,650 cặp khác cực ở ít nhất một khía cạnh cùng xuất hiện, tương ứng 31.14%. Cặp không cùng nhắc khía cạnh nào vẫn thuộc mẫu số. Mỗi hồ sơ chỉ gồm các cặp khía cạnh#cực. Histogram ghi số bình luận cho từng số lượng khía cạnh.

@@ -1,0 +1,31 @@
+{
+  "encoder": "vinai/phobert-base-v2",
+  "max_seq_length": 160,
+  "T": 0.9544033876386779,
+  "tau": 0.95,
+  "others_threshold": 0.5,
+  "aspects": [
+    "PERFORMANCE",
+    "BATTERY",
+    "CAMERA",
+    "SCREEN",
+    "PRICE",
+    "DESIGN",
+    "FEATURES",
+    "SER&ACC",
+    "STORAGE",
+    "GENERAL"
+  ],
+  "classes": [
+    "None",
+    "Positive",
+    "Negative",
+    "Neutral"
+  ],
+  "seed": 42,
+  "best_epoch": 8,
+  "checkpoint": "phobert_5e-05_capped_10.0_tc1_seed42_12ep_best.pt",
+  "f1_aspect": 86.70197649097989,
+  "f1_sentiment": 67.53541145618415,
+  "metric_unit": "percent"
+}

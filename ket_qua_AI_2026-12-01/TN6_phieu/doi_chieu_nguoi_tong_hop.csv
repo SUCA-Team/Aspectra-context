@@ -1,0 +1,261 @@
+case_id,situation,pair_id,variant,text,source,id
+TH-01-01-goc,TH-01,,goc,"Sau một tuần dùng, pin không trụ nổi một buổi.",tu_viet_de_xuat,C247
+TH-01-02-goc,TH-01,,goc,"Sau một tuần dùng, pin chẳng được lâu như mình nghĩ.",tu_viet_de_xuat,C233
+TH-01-03-goc,TH-01,,goc,"Sau một tuần dùng, mình chưa hôm nào dùng pin được đến tối.",tu_viet_de_xuat,C245
+TH-01-04-goc,TH-01,,goc,"Sau một tuần dùng, pin đâu có trâu như lời quảng cáo.",tu_viet_de_xuat,C082
+TH-01-05-goc,TH-01,,goc,"Sau một tuần dùng, pin không đủ cho nửa ngày dùng nhẹ.",tu_viet_de_xuat,C094
+TH-01-06-goc,TH-01,,goc,"Lúc đi làm, pin không trụ nổi một buổi.",tu_viet_de_xuat,C054
+TH-01-07-goc,TH-01,,goc,"Lúc đi làm, pin chẳng được lâu như mình nghĩ.",tu_viet_de_xuat,C132
+TH-01-08-goc,TH-01,,goc,"Lúc đi làm, mình chưa hôm nào dùng pin được đến tối.",tu_viet_de_xuat,C003
+TH-01-09-goc,TH-01,,goc,"Lúc đi làm, pin đâu có trâu như lời quảng cáo.",tu_viet_de_xuat,C216
+TH-01-10-goc,TH-01,,goc,"Lúc đi làm, pin không đủ cho nửa ngày dùng nhẹ.",tu_viet_de_xuat,C138
+TH-01-11-goc,TH-01,,goc,"Trong chuyến đi vừa rồi, pin không trụ nổi một buổi.",tu_viet_de_xuat,C185
+TH-01-12-goc,TH-01,,goc,"Trong chuyến đi vừa rồi, pin chẳng được lâu như mình nghĩ.",tu_viet_de_xuat,C124
+TH-01-13-goc,TH-01,,goc,"Trong chuyến đi vừa rồi, mình chưa hôm nào dùng pin được đến tối.",tu_viet_de_xuat,C051
+TH-01-14-goc,TH-01,,goc,"Trong chuyến đi vừa rồi, pin đâu có trâu như lời quảng cáo.",tu_viet_de_xuat,C257
+TH-01-15-goc,TH-01,,goc,"Trong chuyến đi vừa rồi, pin không đủ cho nửa ngày dùng nhẹ.",tu_viet_de_xuat,C207
+TH-01-16-goc,TH-01,,goc,"Mấy hôm nay, pin không trụ nổi một buổi.",tu_viet_de_xuat,C080
+TH-01-17-goc,TH-01,,goc,"Mấy hôm nay, pin chẳng được lâu như mình nghĩ.",tu_viet_de_xuat,C026
+TH-01-18-goc,TH-01,,goc,"Mấy hôm nay, mình chưa hôm nào dùng pin được đến tối.",tu_viet_de_xuat,C075
+TH-01-19-goc,TH-01,,goc,"Mấy hôm nay, pin đâu có trâu như lời quảng cáo.",tu_viet_de_xuat,C126
+TH-01-20-goc,TH-01,,goc,"Mấy hôm nay, pin không đủ cho nửa ngày dùng nhẹ.",tu_viet_de_xuat,C038
+TH-02-01-goc,TH-02,,goc,"Sau một tuần dùng, pin trâu thật, sáng đầy mà trưa đã hết.",tu_viet_de_xuat,C096
+TH-02-02-goc,TH-02,,goc,"Sau một tuần dùng, pin đúng là vô địch, ngày sạc tới ba lần.",tu_viet_de_xuat,C197
+TH-02-03-goc,TH-02,,goc,"Sau một tuần dùng, pin quá đỉnh, vừa rút sạc đã phải tìm ổ cắm.",tu_viet_de_xuat,C250
+TH-02-04-goc,TH-02,,goc,"Sau một tuần dùng, đúng là pin dành cho người thích mang sạc, nửa buổi đã cạn.",tu_viet_de_xuat,C258
+TH-02-05-goc,TH-02,,goc,"Sau một tuần dùng, pin khỏe ghê, để yên một lát mà tụt sạch.",tu_viet_de_xuat,C196
+TH-02-06-goc,TH-02,,goc,"Lúc đi làm, pin trâu thật, sáng đầy mà trưa đã hết.",tu_viet_de_xuat,C189
+TH-02-07-goc,TH-02,,goc,"Lúc đi làm, pin đúng là vô địch, ngày sạc tới ba lần.",tu_viet_de_xuat,C062
+TH-02-08-goc,TH-02,,goc,"Lúc đi làm, pin quá đỉnh, vừa rút sạc đã phải tìm ổ cắm.",tu_viet_de_xuat,C215
+TH-02-09-goc,TH-02,,goc,"Lúc đi làm, đúng là pin dành cho người thích mang sạc, nửa buổi đã cạn.",tu_viet_de_xuat,C170
+TH-02-10-goc,TH-02,,goc,"Lúc đi làm, pin khỏe ghê, để yên một lát mà tụt sạch.",tu_viet_de_xuat,C231
+TH-02-11-goc,TH-02,,goc,"Trong chuyến đi vừa rồi, pin trâu thật, sáng đầy mà trưa đã hết.",tu_viet_de_xuat,C084
+TH-02-12-goc,TH-02,,goc,"Trong chuyến đi vừa rồi, pin đúng là vô địch, ngày sạc tới ba lần.",tu_viet_de_xuat,C089
+TH-02-13-goc,TH-02,,goc,"Trong chuyến đi vừa rồi, pin quá đỉnh, vừa rút sạc đã phải tìm ổ cắm.",tu_viet_de_xuat,C168
+TH-02-14-goc,TH-02,,goc,"Trong chuyến đi vừa rồi, đúng là pin dành cho người thích mang sạc, nửa buổi đã cạn.",tu_viet_de_xuat,C050
+TH-02-15-goc,TH-02,,goc,"Trong chuyến đi vừa rồi, pin khỏe ghê, để yên một lát mà tụt sạch.",tu_viet_de_xuat,C101
+TH-02-16-goc,TH-02,,goc,"Mấy hôm nay, pin trâu thật, sáng đầy mà trưa đã hết.",tu_viet_de_xuat,C046
+TH-02-17-goc,TH-02,,goc,"Mấy hôm nay, pin đúng là vô địch, ngày sạc tới ba lần.",tu_viet_de_xuat,C095
+TH-02-18-goc,TH-02,,goc,"Mấy hôm nay, pin quá đỉnh, vừa rút sạc đã phải tìm ổ cắm.",tu_viet_de_xuat,C172
+TH-02-19-goc,TH-02,,goc,"Mấy hôm nay, đúng là pin dành cho người thích mang sạc, nửa buổi đã cạn.",tu_viet_de_xuat,C230
+TH-02-20-goc,TH-02,,goc,"Mấy hôm nay, pin khỏe ghê, để yên một lát mà tụt sạch.",tu_viet_de_xuat,C161
+TH-03-01-goc,TH-03,,goc,"Sau một tuần dùng, camera chụp rõ chi tiết nhưng pin tụt nhanh.",tu_viet_de_xuat,C088
+TH-03-02-goc,TH-03,,goc,"Sau một tuần dùng, ảnh chụp lên màu đẹp, tiếc là pin mau hết.",tu_viet_de_xuat,C070
+TH-03-03-goc,TH-03,,goc,"Sau một tuần dùng, camera lấy nét rất tốt còn pin thì quá yếu.",tu_viet_de_xuat,C115
+TH-03-04-goc,TH-03,,goc,"Sau một tuần dùng, mình thích ảnh chụp ban đêm nhưng bực vì pin hao.",tu_viet_de_xuat,C121
+TH-03-05-goc,TH-03,,goc,"Sau một tuần dùng, camera chụp người rất đẹp mà pin chẳng trụ được một buổi.",tu_viet_de_xuat,C134
+TH-03-06-goc,TH-03,,goc,"Lúc đi làm, camera chụp rõ chi tiết nhưng pin tụt nhanh.",tu_viet_de_xuat,C255
+TH-03-07-goc,TH-03,,goc,"Lúc đi làm, ảnh chụp lên màu đẹp, tiếc là pin mau hết.",tu_viet_de_xuat,C148
+TH-03-08-goc,TH-03,,goc,"Lúc đi làm, camera lấy nét rất tốt còn pin thì quá yếu.",tu_viet_de_xuat,C007
+TH-03-09-goc,TH-03,,goc,"Lúc đi làm, mình thích ảnh chụp ban đêm nhưng bực vì pin hao.",tu_viet_de_xuat,C238
+TH-03-10-goc,TH-03,,goc,"Lúc đi làm, camera chụp người rất đẹp mà pin chẳng trụ được một buổi.",tu_viet_de_xuat,C188
+TH-03-11-goc,TH-03,,goc,"Trong chuyến đi vừa rồi, camera chụp rõ chi tiết nhưng pin tụt nhanh.",tu_viet_de_xuat,C100
+TH-03-12-goc,TH-03,,goc,"Trong chuyến đi vừa rồi, ảnh chụp lên màu đẹp, tiếc là pin mau hết.",tu_viet_de_xuat,C248
+TH-03-13-goc,TH-03,,goc,"Trong chuyến đi vừa rồi, camera lấy nét rất tốt còn pin thì quá yếu.",tu_viet_de_xuat,C184
+TH-03-14-goc,TH-03,,goc,"Trong chuyến đi vừa rồi, mình thích ảnh chụp ban đêm nhưng bực vì pin hao.",tu_viet_de_xuat,C147
+TH-03-15-goc,TH-03,,goc,"Trong chuyến đi vừa rồi, camera chụp người rất đẹp mà pin chẳng trụ được một buổi.",tu_viet_de_xuat,C024
+TH-03-16-goc,TH-03,,goc,"Mấy hôm nay, camera chụp rõ chi tiết nhưng pin tụt nhanh.",tu_viet_de_xuat,C092
+TH-03-17-goc,TH-03,,goc,"Mấy hôm nay, ảnh chụp lên màu đẹp, tiếc là pin mau hết.",tu_viet_de_xuat,C133
+TH-03-18-goc,TH-03,,goc,"Mấy hôm nay, camera lấy nét rất tốt còn pin thì quá yếu.",tu_viet_de_xuat,C127
+TH-03-19-goc,TH-03,,goc,"Mấy hôm nay, mình thích ảnh chụp ban đêm nhưng bực vì pin hao.",tu_viet_de_xuat,C218
+TH-03-20-goc,TH-03,,goc,"Mấy hôm nay, camera chụp người rất đẹp mà pin chẳng trụ được một buổi.",tu_viet_de_xuat,C210
+TH-04-01-goc,TH-04,,goc,"Sau một tuần dùng, pin yếu hơn hẳn con máy cũ của mình.",tu_viet_de_xuat,C104
+TH-04-02-goc,TH-04,,goc,"Sau một tuần dùng, so với chiếc trước, pin máy này hết sớm hơn.",tu_viet_de_xuat,C191
+TH-04-03-goc,TH-04,,goc,"Sau một tuần dùng, cùng xem phim mà pin máy này thua xa máy cũ.",tu_viet_de_xuat,C146
+TH-04-04-goc,TH-04,,goc,"Sau một tuần dùng, máy trước dùng đến tối, pin con này đến trưa đã cạn.",tu_viet_de_xuat,C037
+TH-04-05-goc,TH-04,,goc,"Sau một tuần dùng, so với máy cũ thì mình thất vọng về thời lượng pin.",tu_viet_de_xuat,C169
+TH-04-06-goc,TH-04,,goc,"Lúc đi làm, pin yếu hơn hẳn con máy cũ của mình.",tu_viet_de_xuat,C201
+TH-04-07-goc,TH-04,,goc,"Lúc đi làm, so với chiếc trước, pin máy này hết sớm hơn.",tu_viet_de_xuat,C159
+TH-04-08-goc,TH-04,,goc,"Lúc đi làm, cùng xem phim mà pin máy này thua xa máy cũ.",tu_viet_de_xuat,C130
+TH-04-09-goc,TH-04,,goc,"Lúc đi làm, máy trước dùng đến tối, pin con này đến trưa đã cạn.",tu_viet_de_xuat,C098
+TH-04-10-goc,TH-04,,goc,"Lúc đi làm, so với máy cũ thì mình thất vọng về thời lượng pin.",tu_viet_de_xuat,C020
+TH-04-11-goc,TH-04,,goc,"Trong chuyến đi vừa rồi, pin yếu hơn hẳn con máy cũ của mình.",tu_viet_de_xuat,C199
+TH-04-12-goc,TH-04,,goc,"Trong chuyến đi vừa rồi, so với chiếc trước, pin máy này hết sớm hơn.",tu_viet_de_xuat,C240
+TH-04-13-goc,TH-04,,goc,"Trong chuyến đi vừa rồi, cùng xem phim mà pin máy này thua xa máy cũ.",tu_viet_de_xuat,C033
+TH-04-14-goc,TH-04,,goc,"Trong chuyến đi vừa rồi, máy trước dùng đến tối, pin con này đến trưa đã cạn.",tu_viet_de_xuat,C008
+TH-04-15-goc,TH-04,,goc,"Trong chuyến đi vừa rồi, so với máy cũ thì mình thất vọng về thời lượng pin.",tu_viet_de_xuat,C155
+TH-04-16-goc,TH-04,,goc,"Mấy hôm nay, pin yếu hơn hẳn con máy cũ của mình.",tu_viet_de_xuat,C158
+TH-04-17-goc,TH-04,,goc,"Mấy hôm nay, so với chiếc trước, pin máy này hết sớm hơn.",tu_viet_de_xuat,C025
+TH-04-18-goc,TH-04,,goc,"Mấy hôm nay, cùng xem phim mà pin máy này thua xa máy cũ.",tu_viet_de_xuat,C217
+TH-04-19-goc,TH-04,,goc,"Mấy hôm nay, máy trước dùng đến tối, pin con này đến trưa đã cạn.",tu_viet_de_xuat,C029
+TH-04-20-goc,TH-04,,goc,"Mấy hôm nay, so với máy cũ thì mình thất vọng về thời lượng pin.",tu_viet_de_xuat,C234
+TH-05-01-goc,TH-05,,goc,"Sau một tuần dùng, mình thấy phần pin báo còn 98%, có cần mang đi kiểm tra không?",tu_viet_de_xuat,C079
+TH-05-02-goc,TH-05,,goc,"Sau một tuần dùng, mình muốn xem số lần sạc pin thì mở mục nào vậy?",tu_viet_de_xuat,C150
+TH-05-03-goc,TH-05,,goc,"Sau một tuần dùng, mình có cần bật giới hạn sạc pin ở 80% không?",tu_viet_de_xuat,C145
+TH-05-04-goc,TH-05,,goc,"Sau một tuần dùng, làm sao để xem ứng dụng nào đang dùng pin vậy?",tu_viet_de_xuat,C179
+TH-05-05-goc,TH-05,,goc,"Sau một tuần dùng, máy báo tình trạng pin ở đâu, chỉ giúp mình với?",tu_viet_de_xuat,C009
+TH-05-06-goc,TH-05,,goc,"Lúc đi làm, mình thấy phần pin báo còn 98%, có cần mang đi kiểm tra không?",tu_viet_de_xuat,C144
+TH-05-07-goc,TH-05,,goc,"Lúc đi làm, mình muốn xem số lần sạc pin thì mở mục nào vậy?",tu_viet_de_xuat,C059
+TH-05-08-goc,TH-05,,goc,"Lúc đi làm, mình có cần bật giới hạn sạc pin ở 80% không?",tu_viet_de_xuat,C214
+TH-05-09-goc,TH-05,,goc,"Lúc đi làm, làm sao để xem ứng dụng nào đang dùng pin vậy?",tu_viet_de_xuat,C193
+TH-05-10-goc,TH-05,,goc,"Lúc đi làm, máy báo tình trạng pin ở đâu, chỉ giúp mình với?",tu_viet_de_xuat,C166
+TH-05-11-goc,TH-05,,goc,"Trong chuyến đi vừa rồi, mình thấy phần pin báo còn 98%, có cần mang đi kiểm tra không?",tu_viet_de_xuat,C004
+TH-05-12-goc,TH-05,,goc,"Trong chuyến đi vừa rồi, mình muốn xem số lần sạc pin thì mở mục nào vậy?",tu_viet_de_xuat,C162
+TH-05-13-goc,TH-05,,goc,"Trong chuyến đi vừa rồi, mình có cần bật giới hạn sạc pin ở 80% không?",tu_viet_de_xuat,C067
+TH-05-14-goc,TH-05,,goc,"Trong chuyến đi vừa rồi, làm sao để xem ứng dụng nào đang dùng pin vậy?",tu_viet_de_xuat,C143
+TH-05-15-goc,TH-05,,goc,"Trong chuyến đi vừa rồi, máy báo tình trạng pin ở đâu, chỉ giúp mình với?",tu_viet_de_xuat,C252
+TH-05-16-goc,TH-05,,goc,"Mấy hôm nay, mình thấy phần pin báo còn 98%, có cần mang đi kiểm tra không?",tu_viet_de_xuat,C259
+TH-05-17-goc,TH-05,,goc,"Mấy hôm nay, mình muốn xem số lần sạc pin thì mở mục nào vậy?",tu_viet_de_xuat,C072
+TH-05-18-goc,TH-05,,goc,"Mấy hôm nay, mình có cần bật giới hạn sạc pin ở 80% không?",tu_viet_de_xuat,C251
+TH-05-19-goc,TH-05,,goc,"Mấy hôm nay, làm sao để xem ứng dụng nào đang dùng pin vậy?",tu_viet_de_xuat,C220
+TH-05-20-goc,TH-05,,goc,"Mấy hôm nay, máy báo tình trạng pin ở đâu, chỉ giúp mình với?",tu_viet_de_xuat,C112
+TH-06-01-goc,TH-06,6-1,goc,"Sau một tuần dùng, pin trâu thật.",tu_viet_de_xuat,C108
+TH-06-01-sua,TH-06,6-1,sua,"Sau một tuần dùng, pin trâuuu thật.",tu_viet_de_xuat,C107
+TH-07-01-goc,TH-07,7-1,goc,"Sau một tuần dùng, chiếc Galaxy A51 chụp ảnh đẹp.",tu_viet_de_xuat,C027
+TH-07-01-sua,TH-07,7-1,sua,"Sau một tuần dùng, chiếc Redmi Note 9 chụp ảnh đẹp.",tu_viet_de_xuat,C174
+TH-08-01-goc,TH-08,8-1,goc,"Sau một tuần dùng, pin dùng rất lâu.",tu_viet_de_xuat,C056
+TH-08-01-sua,TH-08,8-1,sua,"Sau một tuần dùng, pin dùng rất lâu. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C000
+TH-09-01-goc,TH-09,9-1,goc,"Sau một tuần dùng, màn hình hơi tối.",tu_viet_de_xuat,C171
+TH-09-01-sua,TH-09,9-1,sua,"Sau một tuần dùng, màn hình tối quá.",tu_viet_de_xuat,C002
+TH-06-02-goc,TH-06,6-2,goc,"Sau một tuần dùng, camera không lấy nét được.",tu_viet_de_xuat,C032
+TH-06-02-sua,TH-06,6-2,sua,"Sau một tuần dùng, camera hong lấy nét được.",tu_viet_de_xuat,C068
+TH-07-02-goc,TH-07,7-2,goc,"Sau một tuần dùng, chiếc Galaxy A51 bị hao pin.",tu_viet_de_xuat,C227
+TH-07-02-sua,TH-07,7-2,sua,"Sau một tuần dùng, chiếc Redmi Note 9 bị hao pin.",tu_viet_de_xuat,C249
+TH-08-02-goc,TH-08,8-2,goc,"Sau một tuần dùng, ảnh chụp bị nhòe.",tu_viet_de_xuat,C118
+TH-08-02-sua,TH-08,8-2,sua,"Sau một tuần dùng, ảnh chụp bị nhòe. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C048
+TH-09-02-goc,TH-09,9-2,goc,"Sau một tuần dùng, màn hình có vẻ thiếu sáng.",tu_viet_de_xuat,C152
+TH-09-02-sua,TH-09,9-2,sua,"Sau một tuần dùng, màn hình thiếu sáng nghiêm trọng.",tu_viet_de_xuat,C055
+TH-06-03-goc,TH-06,6-3,goc,"Sau một tuần dùng, màn hình đẹp lắm.",tu_viet_de_xuat,C131
+TH-06-03-sua,TH-06,6-3,sua,"Sau một tuần dùng, màn hình đẹppp lắm.",tu_viet_de_xuat,C066
+TH-07-03-goc,TH-07,7-3,goc,"Sau một tuần dùng, chiếc Galaxy A51 có màn hình sáng.",tu_viet_de_xuat,C052
+TH-07-03-sua,TH-07,7-3,sua,"Sau một tuần dùng, chiếc Redmi Note 9 có màn hình sáng.",tu_viet_de_xuat,C180
+TH-08-03-goc,TH-08,8-3,goc,"Sau một tuần dùng, máy chơi game mượt.",tu_viet_de_xuat,C086
+TH-08-03-sua,TH-08,8-3,sua,"Sau một tuần dùng, máy chơi game mượt. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C028
+TH-09-03-goc,TH-09,9-3,goc,"Sau một tuần dùng, màn hình nhìn hơi tối ngoài trời.",tu_viet_de_xuat,C205
+TH-09-03-sua,TH-09,9-3,sua,"Sau một tuần dùng, màn hình tối đến mức không nhìn thấy gì ngoài trời.",tu_viet_de_xuat,C081
+TH-06-04-goc,TH-06,6-4,goc,"Sau một tuần dùng, loa không rõ tiếng.",tu_viet_de_xuat,C106
+TH-06-04-sua,TH-06,6-4,sua,"Sau một tuần dùng, loa hông rõ tiếng.",tu_viet_de_xuat,C221
+TH-07-04-goc,TH-07,7-4,goc,"Sau một tuần dùng, chiếc Galaxy A51 hay giật khi chơi game.",tu_viet_de_xuat,C120
+TH-07-04-sua,TH-07,7-4,sua,"Sau một tuần dùng, chiếc Redmi Note 9 hay giật khi chơi game.",tu_viet_de_xuat,C012
+TH-08-04-goc,TH-08,8-4,goc,"Sau một tuần dùng, màn hình khá tối.",tu_viet_de_xuat,C254
+TH-08-04-sua,TH-08,8-4,sua,"Sau một tuần dùng, màn hình khá tối. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C165
+TH-09-04-goc,TH-09,9-4,goc,"Sau một tuần dùng, màn hình tối nhẹ.",tu_viet_de_xuat,C128
+TH-09-04-sua,TH-09,9-4,sua,"Sau một tuần dùng, màn hình tối kinh khủng.",tu_viet_de_xuat,C232
+TH-06-05-goc,TH-06,6-5,goc,"Sau một tuần dùng, pin yếu quá.",tu_viet_de_xuat,C253
+TH-06-05-sua,TH-06,6-5,sua,"Sau một tuần dùng, pin iếu quá.",tu_viet_de_xuat,C091
+TH-07-05-goc,TH-07,7-5,goc,"Sau một tuần dùng, chiếc Galaxy A51 có bộ nhớ ít.",tu_viet_de_xuat,C135
+TH-07-05-sua,TH-07,7-5,sua,"Sau một tuần dùng, chiếc Redmi Note 9 có bộ nhớ ít.",tu_viet_de_xuat,C039
+TH-08-05-goc,TH-08,8-5,goc,"Sau một tuần dùng, bộ nhớ đầy nhanh.",tu_viet_de_xuat,C153
+TH-08-05-sua,TH-08,8-5,sua,"Sau một tuần dùng, bộ nhớ đầy nhanh. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C013
+TH-09-05-goc,TH-09,9-5,goc,"Sau một tuần dùng, mình thấy màn hình hơi thiếu sáng.",tu_viet_de_xuat,C149
+TH-09-05-sua,TH-09,9-5,sua,"Sau một tuần dùng, mình thấy màn hình thiếu sáng đến mức rất khó đọc.",tu_viet_de_xuat,C209
+TH-06-06-goc,TH-06,6-6,goc,"Lúc đi làm, pin trâu thật.",tu_viet_de_xuat,C005
+TH-06-06-sua,TH-06,6-6,sua,"Lúc đi làm, pin trâuuu thật.",tu_viet_de_xuat,C085
+TH-07-06-goc,TH-07,7-6,goc,"Lúc đi làm, chiếc Galaxy A51 chụp ảnh đẹp.",tu_viet_de_xuat,C246
+TH-07-06-sua,TH-07,7-6,sua,"Lúc đi làm, chiếc Redmi Note 9 chụp ảnh đẹp.",tu_viet_de_xuat,C192
+TH-08-06-goc,TH-08,8-6,goc,"Lúc đi làm, pin dùng rất lâu.",tu_viet_de_xuat,C200
+TH-08-06-sua,TH-08,8-6,sua,"Lúc đi làm, pin dùng rất lâu. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C204
+TH-09-06-goc,TH-09,9-6,goc,"Lúc đi làm, màn hình hơi tối.",tu_viet_de_xuat,C178
+TH-09-06-sua,TH-09,9-6,sua,"Lúc đi làm, màn hình tối quá.",tu_viet_de_xuat,C156
+TH-06-07-goc,TH-06,6-7,goc,"Lúc đi làm, camera không lấy nét được.",tu_viet_de_xuat,C078
+TH-06-07-sua,TH-06,6-7,sua,"Lúc đi làm, camera hong lấy nét được.",tu_viet_de_xuat,C225
+TH-07-07-goc,TH-07,7-7,goc,"Lúc đi làm, chiếc Galaxy A51 bị hao pin.",tu_viet_de_xuat,C119
+TH-07-07-sua,TH-07,7-7,sua,"Lúc đi làm, chiếc Redmi Note 9 bị hao pin.",tu_viet_de_xuat,C226
+TH-08-07-goc,TH-08,8-7,goc,"Lúc đi làm, ảnh chụp bị nhòe.",tu_viet_de_xuat,C114
+TH-08-07-sua,TH-08,8-7,sua,"Lúc đi làm, ảnh chụp bị nhòe. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C083
+TH-09-07-goc,TH-09,9-7,goc,"Lúc đi làm, màn hình có vẻ thiếu sáng.",tu_viet_de_xuat,C123
+TH-09-07-sua,TH-09,9-7,sua,"Lúc đi làm, màn hình thiếu sáng nghiêm trọng.",tu_viet_de_xuat,C045
+TH-06-08-goc,TH-06,6-8,goc,"Lúc đi làm, màn hình đẹp lắm.",tu_viet_de_xuat,C103
+TH-06-08-sua,TH-06,6-8,sua,"Lúc đi làm, màn hình đẹppp lắm.",tu_viet_de_xuat,C090
+TH-07-08-goc,TH-07,7-8,goc,"Lúc đi làm, chiếc Galaxy A51 có màn hình sáng.",tu_viet_de_xuat,C018
+TH-07-08-sua,TH-07,7-8,sua,"Lúc đi làm, chiếc Redmi Note 9 có màn hình sáng.",tu_viet_de_xuat,C186
+TH-08-08-goc,TH-08,8-8,goc,"Lúc đi làm, máy chơi game mượt.",tu_viet_de_xuat,C087
+TH-08-08-sua,TH-08,8-8,sua,"Lúc đi làm, máy chơi game mượt. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C206
+TH-09-08-goc,TH-09,9-8,goc,"Lúc đi làm, màn hình nhìn hơi tối ngoài trời.",tu_viet_de_xuat,C111
+TH-09-08-sua,TH-09,9-8,sua,"Lúc đi làm, màn hình tối đến mức không nhìn thấy gì ngoài trời.",tu_viet_de_xuat,C073
+TH-06-09-goc,TH-06,6-9,goc,"Lúc đi làm, loa không rõ tiếng.",tu_viet_de_xuat,C173
+TH-06-09-sua,TH-06,6-9,sua,"Lúc đi làm, loa hông rõ tiếng.",tu_viet_de_xuat,C021
+TH-07-09-goc,TH-07,7-9,goc,"Lúc đi làm, chiếc Galaxy A51 hay giật khi chơi game.",tu_viet_de_xuat,C151
+TH-07-09-sua,TH-07,7-9,sua,"Lúc đi làm, chiếc Redmi Note 9 hay giật khi chơi game.",tu_viet_de_xuat,C093
+TH-08-09-goc,TH-08,8-9,goc,"Lúc đi làm, màn hình khá tối.",tu_viet_de_xuat,C219
+TH-08-09-sua,TH-08,8-9,sua,"Lúc đi làm, màn hình khá tối. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C065
+TH-09-09-goc,TH-09,9-9,goc,"Lúc đi làm, màn hình tối nhẹ.",tu_viet_de_xuat,C236
+TH-09-09-sua,TH-09,9-9,sua,"Lúc đi làm, màn hình tối kinh khủng.",tu_viet_de_xuat,C099
+TH-06-10-goc,TH-06,6-10,goc,"Lúc đi làm, pin yếu quá.",tu_viet_de_xuat,C071
+TH-06-10-sua,TH-06,6-10,sua,"Lúc đi làm, pin iếu quá.",tu_viet_de_xuat,C212
+TH-07-10-goc,TH-07,7-10,goc,"Lúc đi làm, chiếc Galaxy A51 có bộ nhớ ít.",tu_viet_de_xuat,C198
+TH-07-10-sua,TH-07,7-10,sua,"Lúc đi làm, chiếc Redmi Note 9 có bộ nhớ ít.",tu_viet_de_xuat,C154
+TH-08-10-goc,TH-08,8-10,goc,"Lúc đi làm, bộ nhớ đầy nhanh.",tu_viet_de_xuat,C125
+TH-08-10-sua,TH-08,8-10,sua,"Lúc đi làm, bộ nhớ đầy nhanh. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C177
+TH-09-10-goc,TH-09,9-10,goc,"Lúc đi làm, mình thấy màn hình hơi thiếu sáng.",tu_viet_de_xuat,C244
+TH-09-10-sua,TH-09,9-10,sua,"Lúc đi làm, mình thấy màn hình thiếu sáng đến mức rất khó đọc.",tu_viet_de_xuat,C117
+TH-06-11-goc,TH-06,6-11,goc,"Trong chuyến đi vừa rồi, pin trâu thật.",tu_viet_de_xuat,C074
+TH-06-11-sua,TH-06,6-11,sua,"Trong chuyến đi vừa rồi, pin trâuuu thật.",tu_viet_de_xuat,C187
+TH-07-11-goc,TH-07,7-11,goc,"Trong chuyến đi vừa rồi, chiếc Galaxy A51 chụp ảnh đẹp.",tu_viet_de_xuat,C010
+TH-07-11-sua,TH-07,7-11,sua,"Trong chuyến đi vừa rồi, chiếc Redmi Note 9 chụp ảnh đẹp.",tu_viet_de_xuat,C116
+TH-08-11-goc,TH-08,8-11,goc,"Trong chuyến đi vừa rồi, pin dùng rất lâu.",tu_viet_de_xuat,C256
+TH-08-11-sua,TH-08,8-11,sua,"Trong chuyến đi vừa rồi, pin dùng rất lâu. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C157
+TH-09-11-goc,TH-09,9-11,goc,"Trong chuyến đi vừa rồi, màn hình hơi tối.",tu_viet_de_xuat,C063
+TH-09-11-sua,TH-09,9-11,sua,"Trong chuyến đi vừa rồi, màn hình tối quá.",tu_viet_de_xuat,C183
+TH-06-12-goc,TH-06,6-12,goc,"Trong chuyến đi vừa rồi, camera không lấy nét được.",tu_viet_de_xuat,C001
+TH-06-12-sua,TH-06,6-12,sua,"Trong chuyến đi vừa rồi, camera hong lấy nét được.",tu_viet_de_xuat,C042
+TH-07-12-goc,TH-07,7-12,goc,"Trong chuyến đi vừa rồi, chiếc Galaxy A51 bị hao pin.",tu_viet_de_xuat,C122
+TH-07-12-sua,TH-07,7-12,sua,"Trong chuyến đi vừa rồi, chiếc Redmi Note 9 bị hao pin.",tu_viet_de_xuat,C017
+TH-08-12-goc,TH-08,8-12,goc,"Trong chuyến đi vừa rồi, ảnh chụp bị nhòe.",tu_viet_de_xuat,C167
+TH-08-12-sua,TH-08,8-12,sua,"Trong chuyến đi vừa rồi, ảnh chụp bị nhòe. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C241
+TH-09-12-goc,TH-09,9-12,goc,"Trong chuyến đi vừa rồi, màn hình có vẻ thiếu sáng.",tu_viet_de_xuat,C053
+TH-09-12-sua,TH-09,9-12,sua,"Trong chuyến đi vừa rồi, màn hình thiếu sáng nghiêm trọng.",tu_viet_de_xuat,C076
+TH-06-13-goc,TH-06,6-13,goc,"Trong chuyến đi vừa rồi, màn hình đẹp lắm.",tu_viet_de_xuat,C211
+TH-06-13-sua,TH-06,6-13,sua,"Trong chuyến đi vừa rồi, màn hình đẹppp lắm.",tu_viet_de_xuat,C040
+TH-07-13-goc,TH-07,7-13,goc,"Trong chuyến đi vừa rồi, chiếc Galaxy A51 có màn hình sáng.",tu_viet_de_xuat,C069
+TH-07-13-sua,TH-07,7-13,sua,"Trong chuyến đi vừa rồi, chiếc Redmi Note 9 có màn hình sáng.",tu_viet_de_xuat,C222
+TH-08-13-goc,TH-08,8-13,goc,"Trong chuyến đi vừa rồi, máy chơi game mượt.",tu_viet_de_xuat,C129
+TH-08-13-sua,TH-08,8-13,sua,"Trong chuyến đi vừa rồi, máy chơi game mượt. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C203
+TH-09-13-goc,TH-09,9-13,goc,"Trong chuyến đi vừa rồi, màn hình nhìn hơi tối ngoài trời.",tu_viet_de_xuat,C105
+TH-09-13-sua,TH-09,9-13,sua,"Trong chuyến đi vừa rồi, màn hình tối đến mức không nhìn thấy gì ngoài trời.",tu_viet_de_xuat,C208
+TH-06-14-goc,TH-06,6-14,goc,"Trong chuyến đi vừa rồi, loa không rõ tiếng.",tu_viet_de_xuat,C223
+TH-06-14-sua,TH-06,6-14,sua,"Trong chuyến đi vừa rồi, loa hông rõ tiếng.",tu_viet_de_xuat,C011
+TH-07-14-goc,TH-07,7-14,goc,"Trong chuyến đi vừa rồi, chiếc Galaxy A51 hay giật khi chơi game.",tu_viet_de_xuat,C142
+TH-07-14-sua,TH-07,7-14,sua,"Trong chuyến đi vừa rồi, chiếc Redmi Note 9 hay giật khi chơi game.",tu_viet_de_xuat,C043
+TH-08-14-goc,TH-08,8-14,goc,"Trong chuyến đi vừa rồi, màn hình khá tối.",tu_viet_de_xuat,C229
+TH-08-14-sua,TH-08,8-14,sua,"Trong chuyến đi vừa rồi, màn hình khá tối. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C160
+TH-09-14-goc,TH-09,9-14,goc,"Trong chuyến đi vừa rồi, màn hình tối nhẹ.",tu_viet_de_xuat,C061
+TH-09-14-sua,TH-09,9-14,sua,"Trong chuyến đi vừa rồi, màn hình tối kinh khủng.",tu_viet_de_xuat,C057
+TH-06-15-goc,TH-06,6-15,goc,"Trong chuyến đi vừa rồi, pin yếu quá.",tu_viet_de_xuat,C213
+TH-06-15-sua,TH-06,6-15,sua,"Trong chuyến đi vừa rồi, pin iếu quá.",tu_viet_de_xuat,C023
+TH-07-15-goc,TH-07,7-15,goc,"Trong chuyến đi vừa rồi, chiếc Galaxy A51 có bộ nhớ ít.",tu_viet_de_xuat,C164
+TH-07-15-sua,TH-07,7-15,sua,"Trong chuyến đi vừa rồi, chiếc Redmi Note 9 có bộ nhớ ít.",tu_viet_de_xuat,C224
+TH-08-15-goc,TH-08,8-15,goc,"Trong chuyến đi vừa rồi, bộ nhớ đầy nhanh.",tu_viet_de_xuat,C015
+TH-08-15-sua,TH-08,8-15,sua,"Trong chuyến đi vừa rồi, bộ nhớ đầy nhanh. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C176
+TH-09-15-goc,TH-09,9-15,goc,"Trong chuyến đi vừa rồi, mình thấy màn hình hơi thiếu sáng.",tu_viet_de_xuat,C060
+TH-09-15-sua,TH-09,9-15,sua,"Trong chuyến đi vừa rồi, mình thấy màn hình thiếu sáng đến mức rất khó đọc.",tu_viet_de_xuat,C109
+TH-06-16-goc,TH-06,6-16,goc,"Mấy hôm nay, pin trâu thật.",tu_viet_de_xuat,C137
+TH-06-16-sua,TH-06,6-16,sua,"Mấy hôm nay, pin trâuuu thật.",tu_viet_de_xuat,C190
+TH-07-16-goc,TH-07,7-16,goc,"Mấy hôm nay, chiếc Galaxy A51 chụp ảnh đẹp.",tu_viet_de_xuat,C031
+TH-07-16-sua,TH-07,7-16,sua,"Mấy hôm nay, chiếc Redmi Note 9 chụp ảnh đẹp.",tu_viet_de_xuat,C228
+TH-08-16-goc,TH-08,8-16,goc,"Mấy hôm nay, pin dùng rất lâu.",tu_viet_de_xuat,C016
+TH-08-16-sua,TH-08,8-16,sua,"Mấy hôm nay, pin dùng rất lâu. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C044
+TH-09-16-goc,TH-09,9-16,goc,"Mấy hôm nay, màn hình hơi tối.",tu_viet_de_xuat,C243
+TH-09-16-sua,TH-09,9-16,sua,"Mấy hôm nay, màn hình tối quá.",tu_viet_de_xuat,C239
+TH-06-17-goc,TH-06,6-17,goc,"Mấy hôm nay, camera không lấy nét được.",tu_viet_de_xuat,C195
+TH-06-17-sua,TH-06,6-17,sua,"Mấy hôm nay, camera hong lấy nét được.",tu_viet_de_xuat,C034
+TH-07-17-goc,TH-07,7-17,goc,"Mấy hôm nay, chiếc Galaxy A51 bị hao pin.",tu_viet_de_xuat,C030
+TH-07-17-sua,TH-07,7-17,sua,"Mấy hôm nay, chiếc Redmi Note 9 bị hao pin.",tu_viet_de_xuat,C058
+TH-08-17-goc,TH-08,8-17,goc,"Mấy hôm nay, ảnh chụp bị nhòe.",tu_viet_de_xuat,C202
+TH-08-17-sua,TH-08,8-17,sua,"Mấy hôm nay, ảnh chụp bị nhòe. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C035
+TH-09-17-goc,TH-09,9-17,goc,"Mấy hôm nay, màn hình có vẻ thiếu sáng.",tu_viet_de_xuat,C077
+TH-09-17-sua,TH-09,9-17,sua,"Mấy hôm nay, màn hình thiếu sáng nghiêm trọng.",tu_viet_de_xuat,C182
+TH-06-18-goc,TH-06,6-18,goc,"Mấy hôm nay, màn hình đẹp lắm.",tu_viet_de_xuat,C049
+TH-06-18-sua,TH-06,6-18,sua,"Mấy hôm nay, màn hình đẹppp lắm.",tu_viet_de_xuat,C006
+TH-07-18-goc,TH-07,7-18,goc,"Mấy hôm nay, chiếc Galaxy A51 có màn hình sáng.",tu_viet_de_xuat,C102
+TH-07-18-sua,TH-07,7-18,sua,"Mấy hôm nay, chiếc Redmi Note 9 có màn hình sáng.",tu_viet_de_xuat,C175
+TH-08-18-goc,TH-08,8-18,goc,"Mấy hôm nay, máy chơi game mượt.",tu_viet_de_xuat,C139
+TH-08-18-sua,TH-08,8-18,sua,"Mấy hôm nay, máy chơi game mượt. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C242
+TH-09-18-goc,TH-09,9-18,goc,"Mấy hôm nay, màn hình nhìn hơi tối ngoài trời.",tu_viet_de_xuat,C041
+TH-09-18-sua,TH-09,9-18,sua,"Mấy hôm nay, màn hình tối đến mức không nhìn thấy gì ngoài trời.",tu_viet_de_xuat,C110
+TH-06-19-goc,TH-06,6-19,goc,"Mấy hôm nay, loa không rõ tiếng.",tu_viet_de_xuat,C022
+TH-06-19-sua,TH-06,6-19,sua,"Mấy hôm nay, loa hông rõ tiếng.",tu_viet_de_xuat,C019
+TH-07-19-goc,TH-07,7-19,goc,"Mấy hôm nay, chiếc Galaxy A51 hay giật khi chơi game.",tu_viet_de_xuat,C163
+TH-07-19-sua,TH-07,7-19,sua,"Mấy hôm nay, chiếc Redmi Note 9 hay giật khi chơi game.",tu_viet_de_xuat,C064
+TH-08-19-goc,TH-08,8-19,goc,"Mấy hôm nay, màn hình khá tối.",tu_viet_de_xuat,C047
+TH-08-19-sua,TH-08,8-19,sua,"Mấy hôm nay, màn hình khá tối. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C113
+TH-09-19-goc,TH-09,9-19,goc,"Mấy hôm nay, màn hình tối nhẹ.",tu_viet_de_xuat,C237
+TH-09-19-sua,TH-09,9-19,sua,"Mấy hôm nay, màn hình tối kinh khủng.",tu_viet_de_xuat,C140
+TH-06-20-goc,TH-06,6-20,goc,"Mấy hôm nay, pin yếu quá.",tu_viet_de_xuat,C181
+TH-06-20-sua,TH-06,6-20,sua,"Mấy hôm nay, pin iếu quá.",tu_viet_de_xuat,C235
+TH-07-20-goc,TH-07,7-20,goc,"Mấy hôm nay, chiếc Galaxy A51 có bộ nhớ ít.",tu_viet_de_xuat,C014
+TH-07-20-sua,TH-07,7-20,sua,"Mấy hôm nay, chiếc Redmi Note 9 có bộ nhớ ít.",tu_viet_de_xuat,C141
+TH-08-20-goc,TH-08,8-20,goc,"Mấy hôm nay, bộ nhớ đầy nhanh.",tu_viet_de_xuat,C194
+TH-08-20-sua,TH-08,8-20,sua,"Mấy hôm nay, bộ nhớ đầy nhanh. Mình mua hôm thứ bảy.",tu_viet_de_xuat,C036
+TH-09-20-goc,TH-09,9-20,goc,"Mấy hôm nay, mình thấy màn hình hơi thiếu sáng.",tu_viet_de_xuat,C097
+TH-09-20-sua,TH-09,9-20,sua,"Mấy hôm nay, mình thấy màn hình thiếu sáng đến mức rất khó đọc.",tu_viet_de_xuat,C136

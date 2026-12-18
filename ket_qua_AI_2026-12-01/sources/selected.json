@@ -1,0 +1,40 @@
+{
+  "run_id": "LinearSVC_C1_tc1",
+  "model": "LinearSVC",
+  "C": 1,
+  "teencode": true,
+  "seed": 42,
+  "lr": null,
+  "class_weight": "none",
+  "cap_value": null,
+  "epochs_max": null,
+  "best_epoch": null,
+  "fit_seconds": 1.8473916059999738,
+  "dev_f1_aspect": 72.79671693727617,
+  "dev_f1_aspect11": 69.98330161738664,
+  "dev_f1_sent30": 44.97567945637504,
+  "dev_f1_cond": 79.61668354720977,
+  "aspects": [
+    "PERFORMANCE",
+    "BATTERY",
+    "CAMERA",
+    "SCREEN",
+    "PRICE",
+    "DESIGN",
+    "FEATURES",
+    "SER&ACC",
+    "STORAGE",
+    "GENERAL"
+  ],
+  "classes": [
+    "None",
+    "Positive",
+    "Negative",
+    "Neutral"
+  ],
+  "sklearn": "1.8.0",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "segmenter": "VnCoreNLP-1.2 wseg",
+  "conditional": "gold and predicted present; pooled macro over 3 polarities"
+}

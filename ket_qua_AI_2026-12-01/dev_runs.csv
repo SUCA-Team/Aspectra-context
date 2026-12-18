@@ -1,0 +1,17 @@
+run_id,model,C,teencode,seed,lr,class_weight,cap_value,epochs_max,best_epoch,fit_seconds,dev_f1_aspect,dev_f1_aspect11,dev_f1_sent30,dev_f1_cond
+LR_C0.1_tc0,LR,0.10,False,42,,none,,,,3.56,34.99,31.81,16.10,76.89
+LR_C1_tc0,LR,1.00,False,42,,none,,,,6.62,64.68,61.04,35.40,78.91
+LR_C10_tc0,LR,10.00,False,42,,none,,,,9.98,71.87,68.81,44.07,79.64
+LR_C0.1_tc1,LR,0.10,True,42,,none,,,,3.76,35.51,32.28,16.38,77.37
+LR_C1_tc1,LR,1.00,True,42,,none,,,,7.22,64.97,61.20,36.19,79.14
+LR_C10_tc1,LR,10.00,True,42,,none,,,,10.26,72.20,69.34,44.42,79.29
+LinearSVC_C1_tc1,LinearSVC,1.00,True,42,,none,,,,1.85,72.80,69.98,44.98,79.62
+phobert_5e-05_capped_10.0_tc1_seed100_12ep_metrics,GP-2,,True,100,5e-05,capped,10.00,12.00,11.00,,88.67,85.42,67.23,84.64
+phobert_5e-05_capped_10.0_tc1_seed42_12ep_metrics,GP-2,,True,42,5e-05,capped,10.00,12.00,8.00,,86.14,82.68,65.24,84.19
+phobert_5e-05_inverse_10.0_tc1_seed42_8ep_metrics,GP-2,,True,42,5e-05,inverse,,8.00,7.00,,85.13,82.16,63.89,83.48
+phobert_5e-05_capped_10.0_tc1_seed2026_12ep_metrics,GP-2,,True,2026,5e-05,capped,10.00,12.00,10.00,,86.44,83.30,64.55,83.51
+phobert_5e-05_sqrt_10.0_tc1_seed42_8ep_metrics,GP-2,,True,42,5e-05,sqrt,,8.00,7.00,,87.71,84.61,63.13,82.33
+phobert_3e-05_inverse_10.0_tc1_seed42_8ep_metrics,GP-2,,True,42,3e-05,inverse,,8.00,8.00,,85.23,81.80,62.40,82.11
+phobert_5e-05_capped_10.0_tc0_seed42_8ep_metrics,GP-2,,False,42,5e-05,capped,10.00,8.00,8.00,,86.46,82.92,64.56,83.64
+phobert_5e-05_capped_10.0_tc1_seed42_8ep_metrics,GP-2,,True,42,5e-05,capped,10.00,8.00,8.00,,86.14,82.68,65.24,84.19
+phobert_2e-05_inverse_10.0_tc1_seed42_8ep_metrics,GP-2,,True,42,2e-05,inverse,,8.00,8.00,,84.70,80.94,60.75,80.41

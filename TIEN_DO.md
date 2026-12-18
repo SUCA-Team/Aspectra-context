@@ -11,7 +11,7 @@
 | Endpoint GĐ1 (Bảng 5.56, C.1) | 56 | 56 | Xem bảng endpoint (không tính `/health`) |
 | Test case chấp nhận (Bảng 5.58–5.62) | 66 | 66 | Đủ; kết quả cho mục 6.2 ở `phoi_hop/Ket_qua_kiem_thu_6.2.md` (TC-17 mới chạy với mô hình giả) |
 | Màn hình GĐ1 (Bảng 5.57) | 0 | 20 | Huy đã dựng đủ 20 màn hình trên dữ liệu mẫu (repo `Aspectra-ui`); chưa nối API |
-| Test tự động | Backend 212, ml 39 | | Chạy trong CI (`.github/workflows/ci.yml`) |
+| Test tự động | Backend 215, ml 39 | | Chạy trong CI (`.github/workflows/ci.yml`) |
 
 ## Use case Giai đoạn 1
 
@@ -135,8 +135,8 @@ Tài liệu API khi Backend chạy: <http://localhost:8000/api/v1/docs>.
 | NF-01 | Độ chính xác mô hình | Khoa: macro F1 cảm xúc 66,40%, chưa đạt 70% |
 | NF-02 | P95 API < 1.000 ms ở 100 người dùng đồng thời | ✅ P95 = 61 ms ở 100 người dùng (Locust, 18/12, sau khi sửa băm mật khẩu chặn vòng lặp); mức 200: P95 420 ms, giới hạn một tiến trình (~125 yêu cầu/giây). `phoi_hop/Ket_qua_kiem_thu_tai_7.2.md` |
 | NF-03 | P95 suy luận < 150 ms | 🟡 5,9 ms với mô hình giả trong lúc batch chạy (`backend/scripts/measure_nf03.py`); đo lại với PhoBERT |
-| NF-04 | Bảo mật: token, băm mật khẩu, phân quyền | ✅ argon2id, JWT gắn phiên, 401/403 có test |
-| NF-05 | Khởi động bằng một lệnh | 🟡 `docker compose up` có db + backend; thiếu frontend |
+| NF-04 | Bảo mật: token, băm mật khẩu, phân quyền | ✅ argon2id, JWT gắn phiên; `test_nf04_roles.py` kiểm 57 endpoint × 5 vai trò. `phoi_hop/Bang_chung_NF-04_NF-05_7.4.md` |
+| NF-05 | Khởi động bằng một lệnh | 🟡 Thử trên clone mới, build không cache: build 121 s, `up` 16 s, nạp dữ liệu + lượt batch đầu đạt; thiếu container Frontend |
 | NF-06 | Giao diện nhiều kích thước màn hình | ⬜ (Frontend) |
 | NF-07 | Toàn vẹn đơn hàng | ✅ TC-33, TC-34 (cả gửi lặp đồng thời), TC-37; quy mô lớn qua HTTP: 50 người/10 chiếc, Idempotency-Key 5 luồng, mock-pay 5 lần, mỗi phép 5/5 đạt |
 

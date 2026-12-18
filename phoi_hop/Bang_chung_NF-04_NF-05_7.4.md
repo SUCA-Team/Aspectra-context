@@ -41,12 +41,12 @@ Các TC phân quyền của Bảng 5.58-5.62, đều đạt (`Ket_qua_kiem_thu_6
 
 ## NF-05: Khả năng triển khai (toàn hệ thống khởi động được bằng một lệnh)
 
-### Cách thử
+### Cách thử (lần 2, 18/12/2026, đủ ba container)
 Máy sạch được mô phỏng trên máy dev như sau:
-- Clone mới mã nguồn vào thư mục trống.
+- Clone mới **cả hai repo** cạnh nhau (`aspectra` commit `9988e3f` cộng thay đổi Compose thêm container `frontend`; `aspectra-ui` commit `2240c71`) vào thư mục trống.
 - Dùng dự án Docker Compose riêng (`-p aspectra-nf05`), với mạng, volume CSDL, cổng và tệp `.env` riêng.
-- Build image Backend với `--no-cache --pull`: tải lại ảnh nền và cài lại mọi thư viện.
-- Sau đó làm đúng các bước trong `README.md`.
+- Build cả hai image với `--no-cache --pull`: tải lại ảnh nền và cài lại mọi thư viện.
+- Làm đúng các bước trong `README.md`, cuối cùng mở các màn hình bằng trình duyệt qua chính container `frontend`.
 
 Hạn chế: Docker Engine của máy dev vẫn được dùng chung, và chưa thử trên một máy vật lý khác.
 
@@ -55,22 +55,27 @@ Máy: Intel Core i5-9300H, 16 GB RAM, Arch Linux, Docker 29.10.
 ### Kết quả
 | Bước | Lệnh | Thời gian | Kết quả |
 |---|---|---|---|
-| 1 | `cp infra/env.example infra/.env`, đặt `POSTGRES_PASSWORD`, `JWT_SECRET` | thủ công | |
-| 2 | Tải UIT-ViSFD (ghim commit, kiểm SHA-256), giải nén | 1 giây tải | SHA-256 khớp |
-| 3a | Build image Backend lần đầu (không cache) | 121 giây | Image 572 MB (Python 3.12, JRE cho VnCoreNLP, VnCoreNLP 1.2) |
-| 3b | **`docker compose -f infra/docker-compose.yml up -d --wait`** | **16 giây** | CSDL và Backend `healthy`; Backend tự chạy migration Alembic tới `0004` |
-| | `curl /api/v1/health` | | `{"status":"ok","db":"ok"}` |
-| 4 | `python -m app.cli seed-reference` | 2 giây | 10 khía cạnh, `aspect_priors` (C = 8), mô hình giả |
-| | `python -m app.cli load-catalog` | 3 giây | 10 hãng, 30 sản phẩm, 8.812 đánh giá, 0 dòng bị loại |
-| | `python -m app.cli create-admin` | 1 giây | Tài khoản quản trị đầu tiên |
-| 5 | Đăng nhập quản trị, `POST /admin/runs` (scope new) | 33 giây | Lượt batch đầu tiên `published`; `/products` trả 30 sản phẩm, `/recommendations?aspects=BATTERY` trả gợi ý có điểm |
+| 1 | Clone hai repo cạnh nhau; `cp infra/env.example infra/.env`, đặt `POSTGRES_PASSWORD`, `JWT_SECRET` | thủ công | |
+| 2 | Tải UIT-ViSFD (ghim commit, kiểm SHA-256), giải nén | dưới 1 giây | SHA-256 khớp |
+| 3a | Build hai image lần đầu (không cache) | 110 giây | Backend 572 MB (Python 3.12, JRE, VnCoreNLP 1.2); Frontend 50 MB (nginx và bản build React, gói JS chính 119 kB sau nén) |
+| 3b | **`docker compose -f infra/docker-compose.yml up -d --wait`** | **27 giây** | Ba container `db`, `backend`, `frontend` đều `healthy`; Backend tự chạy migration Alembic tới `0004` |
+| | `curl localhost:8080/api/v1/health` (qua nginx của Frontend) | | `{"status":"ok","db":"ok"}` |
+| 4 | `python -m app.cli seed-reference`, `load-catalog`, `create-admin`, `seed-users` | 5 giây | 10 khía cạnh, 10 hãng, 30 sản phẩm, 8.812 đánh giá, 0 dòng bị loại; tài khoản quản trị và bốn tài khoản mẫu |
+| 5 | Đăng nhập quản trị, `POST /admin/runs` (scope new) | 34 giây | Lượt batch đầu tiên `published` |
+| 6 | Mở 23 trang bằng Chromium qua `http://localhost:8081` (đủ 20 màn hình Giai đoạn 1, cùng Liên hệ, Điều khoản, thêm sản phẩm), đăng nhập theo 5 vai trò | | **23/23 trang không lỗi JavaScript, không yêu cầu API nào lỗi** |
 
-Lần build đầu và tải ảnh nền phụ thuộc tốc độ mạng. Ở các lần chạy sau, hệ thống khởi động bằng đúng một lệnh ở bước 3b, khoảng 16 giây.
+Lần build đầu phụ thuộc tốc độ mạng. Từ lần sau, toàn hệ thống khởi động bằng đúng một lệnh ở bước 3b. Người dùng mở cửa hàng và khu quản trị ở `http://localhost:8080`.
+
+### Kiến trúc triển khai (khớp mục 5.3.1, Hình 5.8)
+- `frontend`: nginx phục vụ bản build React, chuyển `/api` sang `backend:8000`, nén gzip, cache dài hạn cho tài nguyên đã băm tên.
+- `backend`: FastAPI một tiến trình, kèm tác vụ batch, VnCoreNLP và mô hình. Backend chỉ tin tiêu đề `X-Forwarded-For` khi yêu cầu đến từ mạng nội bộ của Compose, nên giới hạn lượt `/analyze` tính theo địa chỉ thật của từng người (đã kiểm: log Backend ghi địa chỉ người dùng, không phải địa chỉ container nginx).
+- `db`: PostgreSQL 16, dữ liệu trong volume.
+- Ba cổng chỉ mở cho `localhost`; muốn cho máy khác trong mạng truy cập thì sửa phần `ports` của `frontend`.
 
 ### Bước thủ công còn phải làm (một lần, khi cài đặt)
-1. Tạo `infra/.env` và đặt hai giá trị bí mật. Việc này cố ý để thủ công, để bí mật không nằm trong mã nguồn.
+1. Clone hai repo cạnh nhau, tạo `infra/.env` và đặt hai giá trị bí mật. Việc đặt bí mật cố ý để thủ công, để bí mật không nằm trong mã nguồn.
 2. Tải UIT-ViSFD theo README. Bộ dữ liệu không được đưa vào repo.
-3. Ba lệnh nạp dữ liệu và tạo quản trị viên (bước 4), rồi chạy lượt batch đầu tiên (bước 5). Các lệnh nạp chạy lại được mà không nạp trùng.
+3. Các lệnh nạp dữ liệu và tạo quản trị viên (bước 4), rồi chạy lượt batch đầu tiên (bước 5). Các lệnh nạp chạy lại được mà không nạp trùng.
 
-### Điểm còn thiếu so với mô tả trong báo cáo
-- Mục 5.3.1 và Hình 5.8 mô tả **ba container** (Frontend, Backend, CSDL). `infra/docker-compose.yml` hiện có hai; Frontend (repo `Aspectra-ui`) **chưa được đưa vào Compose**. Đây là việc đang chờ quyết định cách phục vụ Frontend: build tĩnh rồi phục vụ bằng nginx, chuyển tiếp `/api` sang Backend (biến `FORWARDED_ALLOW_IPS` đã chuẩn bị cho trường hợp này). Khi làm xong, cần chạy lại phép thử này.
+### Lần thử trước (sáng 18/12, hai container)
+Khi chưa có container `frontend`: build Backend 121 giây, `up` 16 giây, nạp dữ liệu 6 giây, lượt batch đầu 33 giây. Thiếu container Frontend so với mục 5.3.1; nay đã đủ.
